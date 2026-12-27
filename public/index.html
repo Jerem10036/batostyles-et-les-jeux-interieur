@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Batostyles et les jeux d'intérieur</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>🃏 Les Batostyles et les jeux d'intérieur</h1>
+  <p class="tagline">Joue, crée, cuisine, range… et collectionne les 51 cartes !</p>
+  <div id="player-bar" hidden>
+    <span id="player-name"></span>
+    <span id="player-points" class="points-badge"></span>
+    <span id="player-collection" class="points-badge"></span>
+    <button id="logout-btn" type="button">Se déconnecter</button>
+  </div>
+</header>
+
+<main>
+  <!-- Connexion / inscription -->
+  <section id="auth-section">
+    <div class="auth-tabs">
+      <button id="tab-login" type="button" class="active">Se connecter</button>
+      <button id="tab-register" type="button">S'inscrire</button>
+    </div>
+    <form id="auth-form">
+      <label>Prénom <input id="first-name" required maxlength="50" autocomplete="given-name"></label>
+      <label>Nom <input id="last-name" required maxlength="50" autocomplete="family-name"></label>
+      <label>Code personnel
+        <input id="code" type="password" required minlength="4" maxlength="64" autocomplete="current-password">
+      </label>
+      <p id="auth-hint" class="hint" hidden>Choisis un code personnel (4 caractères minimum) et retiens-le bien : il te servira à retrouver ton compte et tes points.</p>
+      <p id="auth-error" class="error" role="alert"></p>
+      <button id="auth-submit" type="submit" class="primary">Se connecter</button>
+    </form>
+    <p class="admin-link"><a href="#" id="show-rules-auth">📜 Règles du jeu</a> · <a href="#" id="show-admin">Accès administrateur</a></p>
+  </section>
+
+  <!-- Jeu -->
+  <section id="game-section" hidden>
+    <nav class="tabs">
+      <button type="button" data-tab="cards" class="active">Cartes</button>
+      <button type="button" data-tab="reussites">Réussites (<span id="count-reussites">0</span>)</button>
+      <button type="button" data-tab="tentatives">Tentatives (<span id="count-tentatives">0</span>)</button>
+      <button type="button" data-tab="classement">🏆 Classement</button>
+      <button type="button" data-tab="regles">📜 Règles du jeu</button>
+    </nav>
+
+    <div id="tab-cards">
+      <div class="filters">
+        <select id="serie-filter" aria-label="Série de cartes">
+          <option value="">Toutes les séries</option>
+          <option value="basique">Cartes basiques</option>
+          <option value="speciale">Cartes spéciales</option>
+          <option value="banco">Cartes Banco</option>
+          <option value="hasard">Carte Hasard</option>
+        </select>
+        <select id="family-filter" aria-label="Catégorie de cartes">
+          <option value="">Toutes les catégories</option>
+          <option value="Créatif">Créatif</option>
+          <option value="Jeux de société">Jeux de société</option>
+          <option value="Précision">Précision</option>
+          <option value="Cuisine">Cuisine</option>
+          <option value="Espace de vie">Espace de vie</option>
+        </select>
+        <input id="search" type="search" placeholder="Rechercher une carte…">
+      </div>
+      <div id="cards-grid"></div>
+    </div>
+
+    <div id="tab-reussites" hidden><div id="reussites-list" class="plays-list"></div></div>
+    <div id="tab-tentatives" hidden><div id="tentatives-list" class="plays-list"></div></div>
+    <div id="tab-classement" hidden>
+      <h2>🏆 Classement des participants</h2>
+      <p id="ranking-summary" class="hint"></p>
+      <div id="ranking-list"></div>
+    </div>
+    <div id="tab-regles" hidden></div>
+  </section>
+
+
+  <!-- Règles du jeu -->
+  <section id="rules-section" hidden>
+    <div class="rules">
+      <h2>📜 Règles du jeu — Les Batostyles et les jeux d'intérieur</h2>
+      <p><strong>Le but :</strong> réaliser des activités pour de vrai, valider tes cartes, cumuler le plus de points et collectionner les <strong>51 cartes différentes</strong> du jeu : 20 cartes basiques, 20 cartes spéciales avec un Défi spécial, 10 cartes Banco fluo et la carte Hasard, dans 5 catégories : Créatif, Jeux de société, Précision, Cuisine et Espace de vie.</p>
+      <h3>Avant de commencer</h3>
+      <ul>
+        <li>Annonce toujours ton activité à l'adulte ou à l'observateur <strong>avant</strong> de commencer, et réalise-la en respectant les contraintes écrites sur la carte. Pour une carte spéciale, annonce aussi son <strong>Défi spécial</strong>, qui pimente l'activité.</li>
+        <li>Tu as de la <strong>liberté selon le matériel disponible et les contraintes de chacun</strong>, à la maison comme en salle de classe : si tu n'as pas précisément le matériel indiqué dans le titre, l'<strong>alternative écrite sous le titre</strong> de la carte te permet de jouer quand même.</li>
+        <li>À la fin, valide ton résultat sur le site. Tu peux rejouer la même carte plusieurs fois : elle apparaîtra à chaque fois dans tes Réussites ou tes Tentatives, et ses points s'ajouteront à chaque fois.</li>
+        <li>Une activité seulement tentée, pas terminée ou pas présentée, vaut <strong>0 point</strong> et ne fait pas entrer la carte dans ta collection.</li>
+      </ul>
+      <h3>Les points par catégorie</h3>
+      <ul>
+        <li><strong>Jeux de société et Précision</strong> (partie jouée jusqu'au bout) : <strong>victoire 100 points, égalité 50 points, défaite 10 points</strong>, tentée 0 point.</li>
+        <li><strong>Créatif, Cuisine et Espace de vie</strong> : <strong>100 points</strong> quand l'activité est terminée et <strong>présentée à l'observateur</strong>, qui peut poser des questions pendant 1 minute. Cela peut prendre plusieurs jours. Tentée ou non présentée : 0 point.</li>
+      </ul>
+      <h3>La collection et le classement</h3>
+      <ul>
+        <li>Chaque carte validée autrement qu'en Tentée rejoint ta collection : victoire, égalité, défaite partie terminée, ou activité présentée. Une carte rejouée ne compte qu'<strong>une seule fois</strong> dans ton nombre de cartes différentes collectionnées, sur 51, mais elle rapporte ses points à chaque validation.</li>
+        <li>Le <strong>classement des participants</strong> est trié d'abord par les points gagnés. À égalité de points, celui qui a collectionné le plus de cartes différentes passe devant.</li>
+      </ul>
+      <h3>Les cartes Banco : la prise de risque ! 🎲</h3>
+      <ul>
+        <li>Il y a un Banco par catégorie et par série : 5 Banco basiques et 5 Banco spéciaux. Choisis une carte de la <strong>même catégorie et de la même série</strong> que ton Banco, et annonce ton choix et ton Banco <strong>avant</strong> de commencer, jamais après coup.</li>
+        <li>Le Banco <strong>remplace</strong> les points normaux de la carte choisie : on ne cumule pas les deux.</li>
+        <li>Banco réussi : le score de la carte choisie est <strong>multiplié par 10</strong>. Pour les jeux de société et la précision, victoire 100 devient 1000, égalité 50 devient 500, défaite 10 devient 100. Pour le créatif, la cuisine et l'espace de vie, présentée 100 devient 1000.</li>
+        <li>Banco raté : tu <strong>perds 100 points</strong>.</li>
+        <li>Un Banco réussi fait entrer dans ta collection la <strong>carte Banco et la carte choisie</strong>. Un Banco raté ne collectionne rien.</li>
+      </ul>
+      <h3>La carte Hasard : le grand tirage ! ❓</h3>
+      <ul>
+        <li>Clique sur la carte Hasard : elle désigne <strong>au hasard</strong> une carte parmi les <strong>20 cartes basiques</strong> à réaliser.</li>
+        <li>Annonce la carte désignée à l'observateur et réalise-la en respectant ses contraintes. Impossible de changer de carte !</li>
+        <li>Le Hasard <strong>remplace</strong> les points normaux de la carte désignée : on ne cumule pas les deux. Le score de la carte désignée dépend de ton résultat : pour les jeux de société et la précision, victoire 100, égalité 50, défaite 10 ; pour le créatif, la cuisine et l'espace de vie, présentée 100.</li>
+        <li>Hasard réussi : le score de la carte désignée est <strong>multiplié par 100</strong> (victoire ou présentée : 10000 points !). Hasard raté : tu gagnes le score de la carte désignée <strong>divisé par 100</strong>.</li>
+        <li>Un Hasard réussi fait entrer dans ta collection la <strong>carte Hasard et la carte désignée</strong>. Un Hasard raté ne collectionne rien.</li>
+      </ul>
+      <p>Bon jeu, et que le meilleur Batostyle gagne ! 🃏</p>
+            <p id="rules-back-row"><button type="button" id="rules-back">Retour</button></p>
+    </div>
+  </section>
+
+  <!-- Administration -->
+  <section id="admin-section" hidden>
+    <h2>Administration</h2>
+    <form id="admin-login-form">
+      <label>Mot de passe administrateur
+        <input id="admin-password" type="password" required autocomplete="current-password">
+      </label>
+      <p id="admin-error" class="error" role="alert"></p>
+      <button type="submit" class="primary">Entrer</button>
+      <button type="button" id="admin-back">Retour au jeu</button>
+    </form>
+    <div id="admin-panel" hidden>
+      <p><button type="button" id="admin-logout">Se déconnecter de l'administration</button></p>
+      <h3>Classement des joueurs</h3>
+      <div id="admin-ranking"></div>
+      <h3 id="admin-history-title">Historique</h3>
+      <div id="admin-history" class="plays-list"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>
