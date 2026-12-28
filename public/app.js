@@ -34,17 +34,18 @@ function formatDate(iso) {
   return new Date(iso).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
 }
 const RESULT_LABELS = {
-  victoire: '🏆 Victoire',
-  egalite: '🤝 Égalité',
-  defaite: '💪 Défaite',
-  presentee: '✅ Présentée',
-  tentee: '💪 Tentée',
+  reussite: '✅ Réussite',
+  tentative: '💪 Tentative',
   'banco-reussi': '🎲 Banco réussi',
   'banco-rate': '🎲 Banco raté',
   'hasard-reussi': '❓ Hasard réussi',
   'hasard-rate': '❓ Hasard raté',
+  'quiz-reussi': '🧠 Quiz réussi',
+  'quiz-tentative': '🧠 Quiz tenté',
+  'hasard-quiz-reussi': '❓🧠 Hasard Quiz réussi',
+  'hasard-quiz-rate': '❓🧠 Hasard Quiz raté',
 };
-const SUCCESS_RESULTS = new Set(['victoire', 'egalite', 'presentee', 'banco-reussi', 'hasard-reussi']);
+const SUCCESS_RESULTS = new Set(['reussite', 'banco-reussi', 'hasard-reussi', 'quiz-reussi', 'hasard-quiz-reussi']);
 function pointsText(points) {
   const sign = points > 0 ? '+' : '';
   return sign + points + ' point' + (Math.abs(points) > 1 ? 's' : '');
@@ -74,7 +75,7 @@ $('auth-form').addEventListener('submit', async (event) => {
       }),
     });
     await loadMe();
-    toast(authMode === 'login' ? 'Bon retour !' : 'Bienvenue dans Les Batostyles et les jeux d\'intérieur !');
+    toast(authMode === 'login' ? 'Bon retour !' : 'Bienvenue dans Les Batostyles et la lecture !');
   } catch (err) {
     $('auth-error').textContent = err.message;
   }
@@ -112,22 +113,22 @@ function render() {
     renderPlays(false, $('tentatives-list'));
   }
 }
+function successPoints(card) { return card.points != null ? card.points : card.tl; }
 function renderCards() {
   const family = $('family-filter').value;
-  const serie = $('serie-filter').value;
   const query = $('search').value.trim().toLocaleLowerCase('fr-FR');
   const grid = $('cards-grid');
   grid.replaceChildren();
   const visible = cards.filter((card) =>
     (!family || card.category === family) &&
-    (!serie || (serie === 'banco' ? card.mode === 'banco' : card.serie === serie)) &&
     (!query || card.name.toLocaleLowerCase('fr-FR').includes(query)));
   if (!visible.length) {
     grid.appendChild(el('p', 'empty', 'Aucune carte ne correspond à ta recherche.'));
     return;
   }
   for (const card of visible) {
-    const box = el('article', 'card');
+    const large = ['obstacle-1','obstacle-2','obstacle-3','obstacle-4'].includes(card.key);
+    const box = el('article', large ? 'card card-large' : 'card');
     const img = el('img');
     img.src = card.image;
     img.alt = card.name;
@@ -135,11 +136,12 @@ function renderCards() {
     box.appendChild(img);
     const meta = el('div', 'meta');
     const title = el('div', 'title', (card.number != null ? 'n°' + card.number + ' — ' : '') + card.name);
-    title.appendChild(el('span', 'badge',
-      card.serie === 'basique' ? 'Basique' : card.serie === 'speciale' ? 'Spéciale ★' :
-      card.serie === 'banco-basique' ? 'Banco basique' : card.serie === 'banco-speciale' ? 'Banco spécial' : 'Hasard ×100'));
+    if (card.typeLabel) title.appendChild(el('span', 'badge', card.typeLabel));
     meta.appendChild(title);
-    meta.appendChild(el('div', 'sub', card.category + ' · ' + card.pointsLabel));
+    meta.appendChild(el('div', 'sub',
+      card.category + (card.pointsLabel ? ' · ' + card.pointsLabel
+        : card.points != null ? ' · réussite : ' + card.points + ' points'
+        : ' · TL ' + card.tl)));
     box.appendChild(meta);
     const actions = el('div', 'actions');
     const addBtn = (label, className, result, extra) => {
@@ -149,100 +151,206 @@ function renderCards() {
       actions.appendChild(btn);
       return btn;
     };
-    if (card.mode === 'hasard') {
+    if (card.mode === 'banco1') {
       const picker = el('div', 'banco-picker');
-      const tirage = el('p', 'sub', 'Clique pour tirer une carte au hasard parmi les 20 cartes basiques.');
+      const select = el('select');
+      select.setAttribute('aria-label', 'Carte lecture choisie pour le Banco');
+      for (const lecture of cards.filter((c) => c.category === 'Lecture basique' || c.category === 'Lecture spéciale')) {
+        const pts = successPoints(lecture);
+        const opt = el('option', null,
+          lecture.category + (lecture.number != null ? ' n°' + lecture.number : '') + ' — ' + lecture.name +
+          ' (' + pts + ' points)');
+        opt.value = lecture.key;
+        select.appendChild(opt);
+      }
+      picker.appendChild(el('label', null, 'Ta carte lecture :'));
+      picker.appendChild(select);
+      box.appendChild(picker);
+      const linked = () => ({ linkedCardKey: select.value });
+      const okBtn = addBtn('', 'btn-reussite', 'banco-reussi', linked);
+      const koBtn = addBtn('', 'btn-tentative', 'banco-rate', linked);
+      const refreshLabels = () => {
+        const lecture = cards.find((c) => c.key === select.value);
+        const pts = lecture ? successPoints(lecture) : 0;
+        okBtn.textContent = '🎲 Banco réussi +' + (pts * 10);
+        koBtn.textContent = '🎲 Banco raté −' + pts;
+      };
+      select.addEventListener('change', refreshLabels);
+      refreshLabels();
+    } else if (card.mode === 'hasard') {
+      const picker = el('div', 'banco-picker');
+      const tirage = el('p', 'sub', 'Clique pour tirer une carte au hasard parmi les 20 cartes Lecture basique, ou demande un Quiz au hasard parmi les 20 cartes Quiz.');
       picker.appendChild(tirage);
-      const resultSelect = el('select');
-      resultSelect.setAttribute('aria-label', 'Ton résultat sur la carte désignée');
-      resultSelect.hidden = true;
-      picker.appendChild(resultSelect);
       box.appendChild(picker);
       let designated = null;
       const drawBtn = el('button', 'btn-reussite', '❓ Tirer une carte au hasard');
       drawBtn.type = 'button';
       actions.appendChild(drawBtn);
-      const linked = () => ({ linkedCardKey: designated ? designated.key : null, linkedResult: resultSelect.value || 'presentee' });
+      const linked = () => ({ linkedCardKey: designated ? designated.key : null });
       const okBtn = addBtn('', 'btn-reussite', 'hasard-reussi', linked);
       const koBtn = addBtn('', 'btn-tentative', 'hasard-rate', linked);
       okBtn.hidden = true; koBtn.hidden = true;
-      const refreshLabels = () => {
-        const bases = { victoire: 100, egalite: 50, defaite: 10, presentee: 100 };
-        const base = bases[resultSelect.value || 'presentee'];
-        okBtn.textContent = '❓ Hasard réussi +' + (base * 100);
-        koBtn.textContent = '❓ Hasard raté +' + (base / 100);
-      };
-      resultSelect.addEventListener('change', refreshLabels);
       drawBtn.addEventListener('click', () => {
-        const pool = cards.filter((c) => c.mode === 'normal' && c.serie === 'basique');
+        const pool = cards.filter((c) => c.category === 'Lecture basique');
         designated = pool[Math.floor(Math.random() * pool.length)];
-        tirage.textContent = '🎲 Le hasard a désigné : ' + designated.category + ' basique' +
+        const pts = successPoints(designated);
+        tirage.textContent = '🎲 Le hasard a désigné : ' + designated.category +
           (designated.number != null ? ' n°' + designated.number : '') + ' — ' + designated.name +
-          '. Réalise-la, puis indique ton résultat et valide !';
-        resultSelect.replaceChildren();
-        const options = designated.type === 'victoire'
-          ? [['victoire', 'Victoire (100)'], ['egalite', 'Égalité (50)'], ['defaite', 'Défaite (10)']]
-          : [['presentee', 'Présentée (100)']];
-        for (const [value, label] of options) {
-          const opt = el('option', null, label);
-          opt.value = value;
-          resultSelect.appendChild(opt);
-        }
-        resultSelect.hidden = false;
-        refreshLabels();
+          ' (' + pts + ' points). Réalise-la, puis valide ton résultat !';
+        okBtn.textContent = '❓ Hasard réussi +' + (pts * 100);
+        koBtn.textContent = '❓ Hasard raté +' + (pts / 100);
         okBtn.hidden = false; koBtn.hidden = false;
         drawBtn.textContent = '❓ Tirer une autre carte au hasard';
       });
-    } else if (card.mode === 'banco') {
-      const picker = el('div', 'banco-picker');
-      const select = el('select');
-      select.setAttribute('aria-label', 'Carte choisie pour le Banco');
-      const wantedSerie = card.serie === 'banco-basique' ? 'basique' : 'speciale';
-      for (const linked of cards.filter((c) => c.mode === 'normal' && c.categoryKey === card.categoryKey && c.serie === wantedSerie)) {
-        const opt = el('option', null,
-          (linked.number != null ? 'n°' + linked.number + ' — ' : '') + linked.name);
-        opt.value = linked.key;
-        select.appendChild(opt);
-      }
-      picker.appendChild(el('label', null, 'Ta carte choisie :'));
-      picker.appendChild(select);
-      let resultSelect = null;
-      if (card.categoryKey === 'societe' || card.categoryKey === 'precision') {
-        resultSelect = el('select');
-        resultSelect.setAttribute('aria-label', 'Ton résultat sur la carte choisie');
-        for (const [value, label] of [['victoire', 'Victoire (100)'], ['egalite', 'Égalité (50)'], ['defaite', 'Défaite (10)']]) {
-          const opt = el('option', null, label);
-          opt.value = value;
-          resultSelect.appendChild(opt);
-        }
-        picker.appendChild(el('label', null, 'Ton résultat :'));
-        picker.appendChild(resultSelect);
-      }
-      box.appendChild(picker);
-      const linked = () => ({ linkedCardKey: select.value, linkedResult: resultSelect ? resultSelect.value : 'presentee' });
-      const okBtn = addBtn('', 'btn-reussite', 'banco-reussi', linked);
-      const koBtn = addBtn('🎲 Banco raté −100', 'btn-tentative', 'banco-rate', linked);
-      const refreshLabels = () => {
-        const bases = { victoire: 100, egalite: 50, defaite: 10, presentee: 100 };
-        const base = bases[resultSelect ? resultSelect.value : 'presentee'];
-        okBtn.textContent = '🎲 Banco réussi +' + (base * 10);
-      };
-      if (resultSelect) resultSelect.addEventListener('change', refreshLabels);
-      refreshLabels();
-    } else if (card.type === 'victoire') {
-      actions.classList.add('actions-grid');
-      addBtn('🏆 Victoire +100', 'btn-reussite', 'victoire');
-      addBtn('🤝 Égalité +50', 'btn-reussite', 'egalite');
-      addBtn('💪 Défaite +10', 'btn-tentative', 'defaite');
-      addBtn('Tentée 0', 'btn-tentative', 'tentee');
+      const quizDrawBtn = el('button', 'btn-quiz', '🧠 Quiz au hasard');
+      quizDrawBtn.type = 'button';
+      quizDrawBtn.addEventListener('click', () => startQuiz({ hasard: true }, quizDrawBtn));
+      actions.appendChild(quizDrawBtn);
+    } else if (card.mode === 'quiz') {
+      const playBtn = el('button', 'btn-quiz', '🧠 Jouer le quiz : 10 questions');
+      playBtn.type = 'button';
+      playBtn.addEventListener('click', () => startQuiz({ cardKey: card.key }, playBtn));
+      actions.appendChild(playBtn);
     } else {
-      addBtn('✅ Présentée +100', 'btn-reussite', 'presentee');
-      addBtn('Tentée 0', 'btn-tentative', 'tentee');
+      addBtn('Réussite +' + successPoints(card), 'btn-reussite', 'reussite');
+      addBtn('Tentative +1', 'btn-tentative', 'tentative');
     }
     box.appendChild(actions);
     grid.appendChild(box);
   }
 }
+
+/* ---------- Quiz ---------- */
+let currentQuiz = null; // { sessionId, card, questions, viaHasard, done }
+async function startQuiz(payload, button) {
+  if (button) button.disabled = true;
+  try {
+    const data = await api('/api/quiz/start', { method: 'POST', body: JSON.stringify(payload) });
+    currentQuiz = Object.assign({ done: false }, data);
+    renderQuiz();
+    $('quiz-section').hidden = false;
+    $('quiz-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+function quizAnsweredCount() {
+  if (!currentQuiz) return 0;
+  let count = 0;
+  currentQuiz.questions.forEach((item, qi) => {
+    const checked = document.querySelectorAll('input[name="quiz-q' + qi + '"]:checked');
+    if (checked.length) count++;
+  });
+  return count;
+}
+function refreshQuizProgress() {
+  const done = quizAnsweredCount();
+  $('quiz-progress').textContent = done + ' / ' + currentQuiz.questions.length + ' questions répondues.';
+  $('quiz-submit').disabled = done !== currentQuiz.questions.length;
+}
+function renderQuiz() {
+  const card = currentQuiz.card;
+  $('quiz-title').textContent = '🧠 Quiz n°' + card.number + ' — ' + card.name;
+  $('quiz-intro').textContent = (currentQuiz.viaHasard
+    ? 'La carte Hasard a désigné ce quiz ! Thème : ' + card.typeLabel + '. '
+    : 'Thème : ' + card.typeLabel + '. ') +
+    '10 questions, 4 choix, parfois plusieurs bonnes réponses (c’est indiqué dans la question). ' +
+    '10 points par bonne réponse, 1000 points si tu fais un sans-faute. ' +
+    (currentQuiz.viaHasard
+      ? 'Au moins 5 bonnes réponses : score du quiz × 100. En dessous : score ÷ 100.'
+      : 'La carte entre dans ta collection à partir de 5 bonnes réponses.');
+  $('quiz-error').textContent = '';
+  $('quiz-result').replaceChildren();
+  $('quiz-submit').hidden = false;
+  $('quiz-replay').hidden = true;
+  const container = $('quiz-questions');
+  container.replaceChildren();
+  currentQuiz.questions.forEach((item, qi) => {
+    const box = el('fieldset', 'quiz-question');
+    const legend = el('legend', null, 'Question ' + (qi + 1) + ' / 10 — ' + item.q);
+    box.appendChild(legend);
+    if (item.multi) box.appendChild(el('p', 'hint', 'Plusieurs bonnes réponses possibles : coche-les toutes !'));
+    item.choices.forEach((choice, ci) => {
+      const label = el('label', 'quiz-choice');
+      const input = el('input');
+      input.type = item.multi ? 'checkbox' : 'radio';
+      input.name = 'quiz-q' + qi;
+      input.value = String(ci);
+      input.addEventListener('change', refreshQuizProgress);
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(' ' + choice));
+      box.appendChild(label);
+    });
+    container.appendChild(box);
+  });
+  refreshQuizProgress();
+}
+$('quiz-submit').addEventListener('click', async () => {
+  if (!currentQuiz || currentQuiz.done) return;
+  const answers = currentQuiz.questions.map((item, qi) =>
+    Array.from(document.querySelectorAll('input[name="quiz-q' + qi + '"]:checked')).map((i) => Number(i.value)));
+  $('quiz-submit').disabled = true;
+  $('quiz-error').textContent = '';
+  try {
+    const data = await api('/api/quiz/submit', {
+      method: 'POST',
+      body: JSON.stringify({ sessionId: currentQuiz.sessionId, answers }),
+    });
+    currentQuiz.done = true;
+    me.plays.push(data.play);
+    me.player = data.player;
+    ranking = null;
+    render();
+    $('quiz-section').hidden = false;
+    renderQuizResult(data);
+    toast((RESULT_LABELS[data.play.result] || 'Quiz') + ' : ' + pointsText(data.play.points) + ' !');
+  } catch (err) {
+    $('quiz-error').textContent = err.message;
+    refreshQuizProgress();
+  }
+});
+function renderQuizResult(data) {
+  $('quiz-submit').hidden = true;
+  $('quiz-replay').hidden = false;
+  $('quiz-progress').textContent = '';
+  const container = $('quiz-result');
+  container.replaceChildren();
+  const headline = data.correctCount === 10
+    ? '🏆 Sans faute : 10/10, tu gagnes 1000 points de quiz !'
+    : 'Tu as ' + data.correctCount + ' / 10 bonnes réponses, soit ' + data.quizPoints + ' points de quiz.';
+  container.appendChild(el('h3', null, headline));
+  container.appendChild(el('p', null,
+    'Points gagnés : ' + pointsText(data.play.points) + '. ' +
+    (data.success
+      ? 'Bravo, la carte Quiz rejoint ta collection' + (data.viaHasard ? ', avec la carte Hasard !' : ' !')
+      : 'En dessous de 5 bonnes réponses, la carte n’entre pas encore dans ta collection. Rejoue, les questions se renouvellent !')));
+  data.corrections.forEach((item, qi) => {
+    const box = el('div', 'quiz-correction ' + (item.ok ? 'ok' : 'ko'));
+    box.appendChild(el('p', null, (item.ok ? '✅ ' : '❌ ') + 'Question ' + (qi + 1) + ' — ' + item.q));
+    const list = el('ul');
+    item.choices.forEach((choice, ci) => {
+      const isCorrect = item.correct.includes(ci);
+      const isChosen = item.chosen.includes(ci);
+      const li = el('li', isCorrect ? 'correct' : (isChosen ? 'wrong' : null),
+        (isCorrect ? '✔ ' : (isChosen ? '✘ ' : '· ')) + choice +
+        (isChosen ? ' (ta réponse)' : ''));
+      list.appendChild(li);
+    });
+    box.appendChild(list);
+    container.appendChild(box);
+  });
+}
+$('quiz-replay').addEventListener('click', () => {
+  if (!currentQuiz) return;
+  startQuiz(currentQuiz.viaHasard ? { hasard: true } : { cardKey: currentQuiz.card.key }, $('quiz-replay'));
+});
+$('quiz-close').addEventListener('click', () => {
+  $('quiz-section').hidden = true;
+  currentQuiz = null;
+});
+
 async function recordPlay(card, result, button, extra) {
   button.disabled = true;
   try {
@@ -337,7 +445,6 @@ document.querySelectorAll('.tabs button').forEach((button) => {
   });
 });
 $('family-filter').addEventListener('change', renderCards);
-$('serie-filter').addEventListener('change', renderCards);
 $('search').addEventListener('input', renderCards);
 
 /* ---------- Règles du jeu (avant connexion) ---------- */
