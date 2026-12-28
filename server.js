@@ -1,6 +1,6 @@
 'use strict';
 /*
- * Les Batostyles et les jeux d\'intérieur — version publique autonome.
+ * Les Batostyles et la lecture — version publique autonome.
  * Serveur Node.js sans aucune dépendance externe.
  * Variables d'environnement :
  *   PORT           port d'écoute (fourni par l'hébergeur, défaut 3000)
@@ -19,9 +19,21 @@ const DATA_FILE = process.env.DATA_FILE
   : path.join(__dirname, 'data.json');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const CARDS = JSON.parse(fs.readFileSync(path.join(__dirname, 'cards.json'), 'utf8'));
+// Banque de questions Quiz : lue côté serveur uniquement, jamais servie au navigateur
+// (les bonnes réponses ne doivent pas être lisibles avant de répondre).
+let QUIZ_QUESTIONS = {};
+try {
+  QUIZ_QUESTIONS = JSON.parse(fs.readFileSync(path.join(__dirname, 'quiz-questions.json'), 'utf8'));
+} catch (err) {
+  console.error('Banque de questions Quiz illisible :', err.message);
+}
+const quizSessions = new Map(); // id -> session de quiz en cours (mémoire, anti double validation)
 const CARD_BY_KEY = new Map(CARDS.map((c) => [c.key, c]));
-// Les 51 cartes comptent dans la collection, cartes Banco comprises.
-const COLLECTIBLE_CARDS = CARDS;
+// La carte Banco 1 fait partie du catalogue (même modèle que Batostyles),
+// mais elle seule ne compte pas dans les cartes différentes collectionnées :
+// 20 Lecture basique + 20 Lecture spéciale + 5 Obstacle + 20 Quiz + la carte
+// Hasard = 66 cartes à collectionner.
+const COLLECTIBLE_CARDS = CARDS.filter((c) => c.mode !== 'banco1');
 const COLLECTIBLE_KEYS = new Set(COLLECTIBLE_CARDS.map((c) => c.key));
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 30; // 30 jours
 const MAX_BODY = 64 * 1024;
@@ -93,7 +105,7 @@ function newSession(kind, playerId) {
 }
 function sessionFromRequest(req, kind) {
   const cookies = parseCookies(req.headers.cookie || '');
-  const token = cookies[kind === 'admin' ? 'bato_interieur_admin' : 'bato_interieur_player'];
+  const token = cookies[kind === 'admin' ? 'bato_lecture_admin' : 'bato_lecture_player'];
   if (!token) return null;
   const hash = sha256(token).toString('hex');
   const session = db.sessions.find((s) => s.kind === kind && s.tokenHash === hash && s.expiresAt > Date.now());
@@ -101,7 +113,7 @@ function sessionFromRequest(req, kind) {
 }
 function destroySession(req, kind) {
   const cookies = parseCookies(req.headers.cookie || '');
-  const token = cookies[kind === 'admin' ? 'bato_interieur_admin' : 'bato_interieur_player'];
+  const token = cookies[kind === 'admin' ? 'bato_lecture_admin' : 'bato_lecture_player'];
   if (!token) return;
   const hash = sha256(token).toString('hex');
   db.sessions = db.sessions.filter((s) => !(s.kind === kind && s.tokenHash === hash));
@@ -177,18 +189,15 @@ function nameKey(firstName, lastName) {
   return (firstName + ' ' + lastName).toLocaleLowerCase('fr-FR')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
-const SUCCESS_RESULTS = new Set(['victoire', 'egalite', 'presentee', 'banco-reussi', 'hasard-reussi']);
-const COLLECTING_RESULTS = new Set(['victoire', 'egalite', 'defaite', 'presentee']);
+const SUCCESS_RESULTS = new Set(['reussite', 'banco-reussi', 'hasard-reussi', 'quiz-reussi', 'hasard-quiz-reussi']);
 function collectedCardKeys(plays) {
   const keys = new Set();
   for (const play of plays) {
-    // Toute validation autre que Tentée collectionne la carte.
-    if (COLLECTING_RESULTS.has(play.result)) keys.add(play.cardKey);
-    // Un Banco réussi collectionne la carte Banco ET la carte choisie.
-    if (play.result === 'banco-reussi' || play.result === 'hasard-reussi') {
-      keys.add(play.cardKey);
-      if (play.linkedCardKey) keys.add(play.linkedCardKey);
-    }
+    if ((play.result === 'reussite' || play.result === 'quiz-reussi') && COLLECTIBLE_KEYS.has(play.cardKey)) keys.add(play.cardKey);
+    // Un Banco 1 réussi collectionne la carte lecture choisie, pas la carte Banco elle-même.
+    if ((play.result === 'banco-reussi' || play.result === 'hasard-reussi' || play.result === 'hasard-quiz-reussi') && COLLECTIBLE_KEYS.has(play.linkedCardKey)) keys.add(play.linkedCardKey);
+    // Un Hasard réussi collectionne aussi la carte Hasard elle-même, pour inciter à la jouer.
+    if (play.result === 'hasard-reussi' || play.result === 'hasard-quiz-reussi') keys.add('hasard-1');
   }
   return keys;
 }
@@ -217,7 +226,6 @@ function publicPlay(play) {
     cardKey: play.cardKey,
     cardName: card ? card.name : play.cardKey,
     category: card ? card.category : '',
-    serie: card ? card.serie : '',
     number: card ? card.number : null,
     image: card ? card.image : null,
     result: play.result,
@@ -268,7 +276,7 @@ async function handleApi(req, res, url) {
     const token = newSession('player', player.id);
     await saveDb();
     return sendJson(res, 201, { player: publicPlayer(player) },
-      { 'Set-Cookie': sessionCookie(req, 'bato_interieur_player', token) });
+      { 'Set-Cookie': sessionCookie(req, 'bato_lecture_player', token) });
   }
 
   if (route === '/api/login' && method === 'POST') {
@@ -289,13 +297,13 @@ async function handleApi(req, res, url) {
     const token = newSession('player', player.id);
     await saveDb();
     return sendJson(res, 200, { player: publicPlayer(player) },
-      { 'Set-Cookie': sessionCookie(req, 'bato_interieur_player', token) });
+      { 'Set-Cookie': sessionCookie(req, 'bato_lecture_player', token) });
   }
 
   if (route === '/api/logout' && method === 'POST') {
     destroySession(req, 'player');
     await saveDb();
-    return sendJson(res, 200, { ok: true }, { 'Set-Cookie': clearCookie('bato_interieur_player') });
+    return sendJson(res, 200, { ok: true }, { 'Set-Cookie': clearCookie('bato_lecture_player') });
   }
 
   if (route === '/api/me' && method === 'GET') {
@@ -314,6 +322,135 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, { players, totalCollectibleCards: COLLECTIBLE_CARDS.length });
   }
 
+
+  /* ----- Quiz : tirage et correction côté serveur ----- */
+  if (route === '/api/quiz/start' && method === 'POST') {
+    const player = currentPlayer(req);
+    if (!player) return sendJson(res, 401, { error: 'Connecte-toi pour jouer.' });
+    const body = await readJsonBody(req);
+    let card;
+    const viaHasard = body.hasard === true;
+    if (viaHasard) {
+      const pool = CARDS.filter((c) => c.mode === 'quiz');
+      card = pool[Math.floor(Math.random() * pool.length)];
+    } else {
+      card = CARD_BY_KEY.get(body.cardKey);
+      if (!card || card.mode !== 'quiz') {
+        return sendJson(res, 400, { error: 'Choisis une carte Quiz.' });
+      }
+    }
+    const bank = QUIZ_QUESTIONS[String(card.number)] || [];
+    if (bank.length < 10) {
+      return sendJson(res, 503, { error: 'Les questions de ce quiz ne sont pas encore disponibles.' });
+    }
+    const shuffle = (arr) => {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+    const picked = shuffle(bank).slice(0, 10).map((item) => {
+      const order = shuffle(item.choices.map((_, i) => i));
+      return {
+        q: item.q,
+        choices: order.map((i) => item.choices[i]),
+        correct: item.correct.map((i) => order.indexOf(i)).sort((a, b) => a - b),
+        multi: item.correct.length > 1,
+      };
+    });
+    // Ménage des sessions expirées (2 heures) ou déjà validées.
+    const now = Date.now();
+    for (const [id, sess] of quizSessions) {
+      if (sess.used || sess.expiresAt < now) quizSessions.delete(id);
+    }
+    const sessionId = crypto.randomUUID();
+    quizSessions.set(sessionId, {
+      playerId: player.id,
+      cardKey: card.key,
+      viaHasard,
+      questions: picked,
+      used: false,
+      expiresAt: now + 2 * 60 * 60 * 1000,
+    });
+    return sendJson(res, 201, {
+      sessionId,
+      viaHasard,
+      card: { key: card.key, number: card.number, name: card.name, typeLabel: card.typeLabel, image: card.image },
+      // Énoncés et choix uniquement : aucune bonne réponse dans ce payload.
+      questions: picked.map((item) => ({ q: item.q, choices: item.choices, multi: item.multi })),
+    });
+  }
+
+  if (route === '/api/quiz/submit' && method === 'POST') {
+    const player = currentPlayer(req);
+    if (!player) return sendJson(res, 401, { error: 'Connecte-toi pour jouer.' });
+    const body = await readJsonBody(req);
+    const sess = quizSessions.get(body.sessionId);
+    if (!sess || sess.playerId !== player.id || sess.used || sess.expiresAt < Date.now()) {
+      return sendJson(res, 400, { error: 'Cette partie de quiz est terminée ou introuvable. Relance un quiz !' });
+    }
+    const answers = Array.isArray(body.answers) ? body.answers : [];
+    if (answers.length !== sess.questions.length) {
+      return sendJson(res, 400, { error: 'Réponds à toutes les questions avant de valider.' });
+    }
+    sess.used = true; // anti double validation, avant même la correction
+    let correctCount = 0;
+    const corrections = sess.questions.map((item, i) => {
+      const chosen = Array.isArray(answers[i])
+        ? [...new Set(answers[i].filter((v) => Number.isInteger(v) && v >= 0 && v < item.choices.length))].sort((a, b) => a - b)
+        : [];
+      const ok = chosen.length === item.correct.length && chosen.every((v, k) => v === item.correct[k]);
+      if (ok) correctCount++;
+      return { q: item.q, choices: item.choices, correct: item.correct, chosen, ok, multi: item.multi };
+    });
+    const quizPoints = correctCount === 10 ? 1000 : correctCount * 10;
+    const success = correctCount >= 5;
+    const card = CARD_BY_KEY.get(sess.cardKey);
+    let points;
+    let result;
+    let cardKey;
+    let linkedCardKey = null;
+    let detail;
+    const quizLabel = 'Quiz n°' + card.number + ' ' + card.name + ' (' + card.typeLabel + ') : ' +
+      correctCount + '/10 bonnes réponses';
+    if (sess.viaHasard) {
+      points = success ? quizPoints * 100 : quizPoints / 100;
+      result = success ? 'hasard-quiz-reussi' : 'hasard-quiz-rate';
+      cardKey = 'hasard-1';
+      linkedCardKey = card.key;
+      detail = 'Carte Quiz désignée par le hasard : ' + quizLabel + ' (' + quizPoints +
+        (success ? ' points × 100)' : ' points ÷ 100)');
+    } else {
+      points = quizPoints;
+      result = success ? 'quiz-reussi' : 'quiz-tentative';
+      cardKey = card.key;
+      detail = quizLabel + (correctCount === 10 ? ' — sans faute, 1000 points !' : '');
+    }
+    const play = {
+      id: crypto.randomUUID(),
+      playerId: player.id,
+      cardKey,
+      result,
+      linkedCardKey,
+      detail,
+      points,
+      createdAt: new Date().toISOString(),
+    };
+    db.plays.push(play);
+    await saveDb();
+    return sendJson(res, 201, {
+      correctCount,
+      quizPoints,
+      success,
+      viaHasard: sess.viaHasard,
+      corrections,
+      play: publicPlay(play),
+      player: publicPlayer(player),
+    });
+  }
+
   if (route === '/api/plays' && method === 'POST') {
     const player = currentPlayer(req);
     if (!player) return sendJson(res, 401, { error: 'Connecte-toi pour jouer.' });
@@ -324,65 +461,44 @@ async function handleApi(req, res, url) {
     let detail = null;
     let linkedCardKey = null;
     const result = body.result;
-    if (card.mode === 'hasard') {
+    if (card.mode === 'quiz') {
+      return sendJson(res, 400, { error: 'Lance le quiz depuis la carte pour répondre aux questions.' });
+    }
+    if (card.mode === 'banco1') {
+      if (result !== 'banco-reussi' && result !== 'banco-rate') {
+        return sendJson(res, 400, { error: 'Résultat invalide pour la carte Banco Lecteur.' });
+      }
+      const linked = CARD_BY_KEY.get(body.linkedCardKey);
+      if (!linked || (linked.category !== 'Lecture basique' && linked.category !== 'Lecture spéciale')) {
+        return sendJson(res, 400, { error: 'Choisis une carte lecture pour ton Banco.' });
+      }
+      linkedCardKey = linked.key;
+      const base = linked.points;
+      points = result === 'banco-reussi' ? base * 10 : -base;
+      const label = linked.category + (linked.number != null ? ' n°' + linked.number + ' ' : ' ') + linked.name;
+      detail = result === 'banco-reussi'
+        ? 'Carte lecture : ' + label + ' (' + base + ' points × 10)'
+        : 'Carte lecture : ' + label + ' (−' + base + ' points)';
+    } else if (card.mode === 'hasard') {
       if (result !== 'hasard-reussi' && result !== 'hasard-rate') {
         return sendJson(res, 400, { error: 'Résultat invalide pour la carte Hasard.' });
       }
       const linked = CARD_BY_KEY.get(body.linkedCardKey);
-      if (!linked || linked.mode !== 'normal' || linked.serie !== 'basique') {
-        return sendJson(res, 400, { error: 'Tire d\'abord une carte au hasard parmi les 20 cartes basiques.' });
+      if (!linked || linked.category !== 'Lecture basique') {
+        return sendJson(res, 400, { error: 'Tire d\'abord une carte au hasard.' });
       }
       linkedCardKey = linked.key;
-      let base = 100;
-      let baseLabel = 'présentée : 100 points';
-      if (linked.type === 'victoire') {
-        const bases = { victoire: 100, egalite: 50, defaite: 10 };
-        if (!(body.linkedResult in bases)) {
-          return sendJson(res, 400, { error: 'Indique ton résultat sur la carte désignée : victoire, égalité ou défaite.' });
-        }
-        base = bases[body.linkedResult];
-        baseLabel = body.linkedResult + ' : ' + base + ' points';
-      }
+      const base = linked.points != null ? linked.points : linked.tl;
       points = result === 'hasard-reussi' ? base * 100 : base / 100;
-      const label = linked.category + ' basique' +
-        (linked.number != null ? ' n°' + linked.number + ' ' : ' ') + linked.name;
+      const label = linked.category + (linked.number != null ? ' n°' + linked.number + ' ' : ' ') + linked.name;
       detail = result === 'hasard-reussi'
-        ? 'Carte désignée par le hasard : ' + label + ' (' + baseLabel + ' × 100)'
-        : 'Carte désignée par le hasard : ' + label + ' (' + baseLabel + ' ÷ 100)';
-    } else if (card.mode === 'banco') {
-      if (result !== 'banco-reussi' && result !== 'banco-rate') {
-        return sendJson(res, 400, { error: 'Résultat invalide pour une carte Banco.' });
-      }
-      const linked = CARD_BY_KEY.get(body.linkedCardKey);
-      const wantedSerie = card.serie === 'banco-basique' ? 'basique' : 'speciale';
-      if (!linked || linked.mode !== 'normal' || linked.categoryKey !== card.categoryKey || linked.serie !== wantedSerie) {
-        return sendJson(res, 400, { error: 'Choisis une carte de la même catégorie et de la même série que ton Banco.' });
-      }
-      linkedCardKey = linked.key;
-      let base = 100;
-      let baseLabel = 'présentée : 100 points';
-      if (linked.type === 'victoire') {
-        const bases = { victoire: 100, egalite: 50, defaite: 10 };
-        if (!(body.linkedResult in bases)) {
-          return sendJson(res, 400, { error: 'Indique ton résultat sur la carte choisie : victoire, égalité ou défaite.' });
-        }
-        base = bases[body.linkedResult];
-        baseLabel = body.linkedResult + ' : ' + base + ' points';
-      }
-      points = result === 'banco-reussi' ? base * 10 : -100;
-      const label = linked.category + ' ' + (linked.serie === 'basique' ? 'basique' : 'spéciale') +
-        (linked.number != null ? ' n°' + linked.number + ' ' : ' ') + linked.name;
-      detail = result === 'banco-reussi'
-        ? 'Carte choisie : ' + label + ' (' + baseLabel + ' × 10)'
-        : 'Carte choisie : ' + label + ' (Banco raté : −100 points)';
-    } else if (card.type === 'victoire') {
-      const pointsByResult = { victoire: 100, egalite: 50, defaite: 10, tentee: 0 };
-      if (!(result in pointsByResult)) return sendJson(res, 400, { error: 'Résultat invalide.' });
-      points = pointsByResult[result];
+        ? 'Carte désignée par le hasard : ' + label + ' (' + base + ' points × 100)'
+        : 'Carte désignée par le hasard : ' + label + ' (' + base + ' points ÷ 100)';
     } else {
-      const pointsByResult = { presentee: 100, tentee: 0 };
-      if (!(result in pointsByResult)) return sendJson(res, 400, { error: 'Résultat invalide.' });
-      points = pointsByResult[result];
+      if (result !== 'reussite' && result !== 'tentative') {
+        return sendJson(res, 400, { error: 'Résultat invalide.' });
+      }
+      points = result === 'tentative' ? 1 : (card.points != null ? card.points : card.tl);
     }
     const play = {
       id: crypto.randomUUID(),
@@ -416,7 +532,7 @@ async function handleApi(req, res, url) {
     const token = newSession('admin', null);
     await saveDb();
     return sendJson(res, 200, { ok: true },
-      { 'Set-Cookie': sessionCookie(req, 'bato_interieur_admin', token) });
+      { 'Set-Cookie': sessionCookie(req, 'bato_lecture_admin', token) });
   }
 
   if (route.startsWith('/api/admin/')) {
@@ -426,7 +542,7 @@ async function handleApi(req, res, url) {
     if (route === '/api/admin/logout' && method === 'POST') {
       destroySession(req, 'admin');
       await saveDb();
-      return sendJson(res, 200, { ok: true }, { 'Set-Cookie': clearCookie('bato_interieur_admin') });
+      return sendJson(res, 200, { ok: true }, { 'Set-Cookie': clearCookie('bato_lecture_admin') });
     }
     if (route === '/api/admin/state' && method === 'GET') {
       const players = db.players.map(publicPlayer)
@@ -471,6 +587,12 @@ const MIME = {
 function serveStatic(req, res, url) {
   let pathname = decodeURIComponent(url.pathname);
   if (pathname === '/') pathname = '/index.html';
+  // Fichiers serveur jamais servis : banque de questions (bonnes réponses),
+  // données des joueurs et code du serveur.
+  if (['quiz-questions.json', 'data.json', 'server.js', 'cards.json'].includes(path.basename(pathname))) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Page introuvable');
+  }
   const candidates = [
     path.normalize(path.join(PUBLIC_DIR, pathname)),
     path.normalize(path.join(__dirname, pathname)),
@@ -514,7 +636,7 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Les Batostyles et les jeux d\'intérieur en écoute sur le port ${PORT}`);
+  console.log(`Les Batostyles et la lecture en écoute sur le port ${PORT}`);
   console.log(`Données : ${DATA_FILE}`);
   if (!ADMIN_PASSWORD) {
     console.warn('ATTENTION : ADMIN_PASSWORD non défini, la partie administrateur est désactivée.');
