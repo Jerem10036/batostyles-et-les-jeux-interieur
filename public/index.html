@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les Batostyles et les jeux d'intérieur et d'extérieur</title>
+<meta name="description" content="Joue dedans, joue dehors, valide tes cartes et collectionne les 60 cartes ! Quiz en ligne et classement par pseudo.">
 <link rel="stylesheet" href="/style.css">
+<!-- Version installable sur smartphone (application) -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#ff9f1c">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Batostyles">
 </head>
 <body>
 <header>
@@ -19,6 +29,22 @@
 </header>
 
 <main>
+  <!-- Installer l'application sur le smartphone -->
+  <section id="install-box" hidden>
+    <p class="install-title">📱 Mets le jeu sur ton téléphone !</p>
+    <p>Installe <strong>Les Batostyles et les jeux d'intérieur et d'extérieur</strong> comme une application : une icône sur ton écran d'accueil, le jeu en plein écran, avec ton compte, tes points et ta collection. C'est gratuit et ça ne prend presque pas de place.</p>
+    <p id="install-actions">
+      <button type="button" id="install-btn" class="primary" hidden>Installer l'application</button>
+      <button type="button" id="install-help-btn">Comment l'installer ?</button>
+      <button type="button" id="install-dismiss">Plus tard</button>
+    </p>
+    <div id="install-help" hidden>
+      <p><strong>Sur iPhone ou iPad (avec Safari) :</strong> touche le bouton <strong>Partager</strong> (le carré avec une flèche vers le haut), puis <strong>« Sur l'écran d'accueil »</strong>, puis <strong>« Ajouter »</strong>. L'icône Batostyles apparaît sur ton écran d'accueil.</p>
+      <p><strong>Sur Android (avec Chrome) :</strong> touche le bouton <strong>« Installer l'application »</strong> ci-dessus s'il s'affiche, sinon touche les <strong>trois points ⋮</strong> en haut à droite, puis <strong>« Installer l'application »</strong> ou <strong>« Ajouter à l'écran d'accueil »</strong>.</p>
+      <p>Ensuite, ouvre le jeu depuis son icône et connecte-toi avec ton pseudo et ton code, comme d'habitude. Une connexion internet reste nécessaire pour jouer et valider tes cartes.</p>
+    </div>
+  </section>
+
   <!-- Connexion / inscription -->
   <section id="auth-section">
     <div class="auth-tabs">
@@ -26,16 +52,37 @@
       <button id="tab-register" type="button">S'inscrire</button>
     </div>
     <form id="auth-form">
-      <label>Prénom <input id="first-name" required maxlength="50" autocomplete="given-name"></label>
-      <label>Nom <input id="last-name" required maxlength="50" autocomplete="family-name"></label>
+      <label id="first-name-field" hidden>Prénom <input id="first-name" maxlength="50" autocomplete="given-name"></label>
+      <label id="last-name-field" hidden>Nom <input id="last-name" maxlength="50" autocomplete="family-name"></label>
+      <label id="pseudo-field">Pseudo
+        <input id="pseudo" maxlength="24" autocomplete="username">
+      </label>
+      <p id="pseudo-hint" class="hint" hidden>C'est ce pseudo qui apparaîtra dans le classement, à la place de ton prénom et de ton nom. Il doit être unique : si quelqu'un l'a déjà choisi, il faudra en prendre un autre.</p>
+      <label id="email-field" hidden>Adresse e-mail
+        <input id="email" type="email" maxlength="254" autocomplete="email">
+      </label>
+      <p id="email-hint" class="hint" hidden>Elle servira uniquement à t'envoyer un nouveau code si tu perds le tien. Elle ne sera pas affichée dans le classement. Pour un enfant, adresse d'un parent.</p>
       <label>Code personnel
         <input id="code" type="password" required minlength="4" maxlength="64" autocomplete="current-password">
       </label>
       <p id="auth-hint" class="hint" hidden>Choisis un code personnel (4 caractères minimum) et retiens-le bien : il te servira à retrouver ton compte et tes points.</p>
       <p id="auth-error" class="error" role="alert"></p>
       <button id="auth-submit" type="submit" class="primary">Se connecter</button>
+      <p id="legacy-login-row" class="hint"><a href="#" id="legacy-login-link">Compte créé avant les pseudos ou pseudo oublié ?</a></p>
     </form>
     <p class="admin-link"><a href="#" id="show-rules-auth">📜 Règles du jeu</a> · <a href="#" id="show-admin">Accès administrateur</a></p>
+  </section>
+
+  <!-- Complétion des anciens comptes -->
+  <section id="complete-section" hidden>
+    <h2>Complète ton compte</h2>
+    <p>Choisis ton pseudo : c'est lui qui apparaîtra dans le classement, à la place de ton prénom et de ton nom. Il doit être unique. Indique aussi une adresse e-mail : elle servira uniquement à t'envoyer un nouveau code si tu perds le tien, elle ne sera pas affichée dans le classement. Pour un enfant, adresse d'un parent.</p>
+    <form id="complete-form">
+      <label>Pseudo <input id="complete-pseudo" required maxlength="24" autocomplete="username"></label>
+      <label>Adresse e-mail <input id="complete-email" type="email" required maxlength="254" autocomplete="email"></label>
+      <p id="complete-error" class="error" role="alert"></p>
+      <button type="submit" class="primary">Valider et jouer</button>
+    </form>
   </section>
 
   <!-- Jeu -->
@@ -47,6 +94,17 @@
       <button type="button" data-tab="classement">🏆 Classement</button>
       <button type="button" data-tab="regles">📜 Règles du jeu</button>
     </nav>
+
+    <details id="account-box">
+      <summary>Mon compte</summary>
+      <p id="account-summary" class="hint"></p>
+      <form id="account-form">
+        <label>Adresse e-mail <input id="account-email" type="email" required maxlength="254" autocomplete="email"></label>
+        <p class="hint">Elle sert uniquement à t'envoyer un nouveau code si tu perds le tien. Ton pseudo, lui, ne peut pas être modifié.</p>
+        <p id="account-error" class="error" role="alert"></p>
+        <button type="submit">Enregistrer mon adresse e-mail</button>
+      </form>
+    </details>
 
     <div id="tab-cards">
       <div class="filters">
@@ -122,6 +180,7 @@
       <ul>
         <li>Chaque carte validée autrement qu'en Tentée rejoint ta collection : victoire, égalité, défaite partie terminée, activité présentée, Quiz réussi avec au moins 5 bonnes réponses, record d'échanges validé, ou carte L'aidant et l'aidé réalisée ensemble. Une carte rejouée ne compte qu'<strong>une seule fois</strong> dans ton nombre de cartes différentes collectionnées, sur 60, mais elle rapporte ses points à chaque validation.</li>
         <li>Le <strong>classement des participants</strong> est trié d'abord par les points gagnés. À égalité de points, celui qui a collectionné le plus de cartes différentes passe devant.</li>
+        <li>Dans le classement, c'est ton <strong>pseudo</strong> qui apparaît, pas ton prénom et ton nom. Ton adresse e-mail, demandée à l'inscription, sert uniquement à t'envoyer un nouveau code si tu perds le tien : elle n'est jamais affichée dans le classement.</li>
       </ul>
       <h3>Les cartes Banco : la prise de risque ! 🎲</h3>
       <ul>
@@ -157,6 +216,7 @@
     </form>
     <div id="admin-panel" hidden>
       <p><button type="button" id="admin-logout">Se déconnecter de l'administration</button></p>
+      <div id="admin-new-code" class="new-code-box" hidden></div>
       <h3>Classement des joueurs</h3>
       <div id="admin-ranking"></div>
       <h3 id="admin-history-title">Historique</h3>
