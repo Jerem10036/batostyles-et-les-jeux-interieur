@@ -15,6 +15,9 @@ create table if not exists public.interieur_players (
   first_name text not null,
   last_name text not null,
   name_key text not null unique,
+  pseudo text,
+  pseudo_key text,
+  email text,
   code_hash text not null,
   created_at timestamptz not null default now()
 );
@@ -65,6 +68,17 @@ create index if not exists interieur_sessions_expires_idx
   on public.interieur_sessions (expires_at);
 create index if not exists interieur_quiz_sessions_expires_idx
   on public.interieur_quiz_sessions (expires_at);
+
+-- Pseudo et e-mail (mise à jour du 2027-01-02) : ajout idempotent pour les
+-- tables déjà créées, sans toucher aux comptes ni aux points existants.
+alter table public.interieur_players
+  add column if not exists pseudo text,
+  add column if not exists pseudo_key text,
+  add column if not exists email text;
+
+create unique index if not exists interieur_players_pseudo_key_unique
+  on public.interieur_players (pseudo_key)
+  where pseudo_key is not null;
 
 alter table public.interieur_players enable row level security;
 alter table public.interieur_plays enable row level security;
