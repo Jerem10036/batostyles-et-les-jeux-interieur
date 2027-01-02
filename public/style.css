@@ -88,4 +88,13 @@ tr.current-player { background: #fff3cf; font-weight: 700; }
 
 
 .banco-picker select { margin-bottom: 8px; }
+.quiz-zone { padding: 0 10px 12px; }
+.quiz-title { font-weight: 700; }
+.quiz-question { border: 2px solid #ddd; border-radius: 12px; margin: 0 0 12px; padding: 10px 12px; }
+.quiz-question legend { font-weight: 700; padding: 0 6px; }
+.quiz-choice { display: block; margin: 8px 0; font-weight: 400; cursor: pointer; }
+.quiz-choice input { width: auto; margin-right: 6px; }
+.quiz-score { font-weight: 700; font-size: 1.05rem; }
+.quiz-ok { color: #14713c; margin: 6px 0; }
+.quiz-ko { color: #b02a1e; margin: 6px 0; }
 .card .actions-grid { gap: 8px; }

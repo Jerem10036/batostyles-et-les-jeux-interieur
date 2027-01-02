@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Les Batostyles et les jeux d'intérieur</title>
+<title>Les Batostyles et les jeux d'intérieur et d'extérieur</title>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header>
-  <h1>🃏 Les Batostyles et les jeux d'intérieur</h1>
-  <p class="tagline">Joue, crée, cuisine, range… et collectionne les 51 cartes !</p>
+  <h1>🃏 Les Batostyles et les jeux d'intérieur et d'extérieur</h1>
+  <p class="tagline">Joue dedans, joue dehors, crée, cuisine, réponds aux Quiz… et collectionne les 60 cartes !</p>
   <div id="player-bar" hidden>
     <span id="player-name"></span>
     <span id="player-points" class="points-badge"></span>
@@ -54,6 +54,9 @@
           <option value="">Toutes les séries</option>
           <option value="basique">Cartes basiques</option>
           <option value="speciale">Cartes spéciales</option>
+          <option value="exterieur">Jeux d'extérieur</option>
+          <option value="quiz">Cartes Quiz</option>
+          <option value="aidant">L'aidant et l'aidé</option>
           <option value="banco">Cartes Banco</option>
           <option value="hasard">Carte Hasard</option>
         </select>
@@ -64,6 +67,10 @@
           <option value="Précision">Précision</option>
           <option value="Cuisine">Cuisine</option>
           <option value="Espace de vie">Espace de vie</option>
+          <option value="Jeux d'extérieur en bois et de lancer">Jeux d'extérieur en bois et de lancer</option>
+          <option value="Sport d'extérieur">Sport d'extérieur</option>
+          <option value="Quiz">Quiz</option>
+          <option value="Entraide">Entraide</option>
         </select>
         <input id="search" type="search" placeholder="Rechercher une carte…">
       </div>
@@ -84,12 +91,12 @@
   <!-- Règles du jeu -->
   <section id="rules-section" hidden>
     <div class="rules">
-      <h2>📜 Règles du jeu — Les Batostyles et les jeux d'intérieur</h2>
-      <p><strong>Le but :</strong> réaliser des activités pour de vrai, valider tes cartes, cumuler le plus de points et collectionner les <strong>51 cartes différentes</strong> du jeu : 20 cartes basiques, 20 cartes spéciales avec un Défi spécial, 10 cartes Banco fluo et la carte Hasard, dans 5 catégories : Créatif, Jeux de société, Précision, Cuisine et Espace de vie.</p>
+      <h2>📜 Règles du jeu — Les Batostyles et les jeux d'intérieur et d'extérieur</h2>
+      <p><strong>Le but :</strong> réaliser des activités pour de vrai, valider tes cartes, cumuler le plus de points et collectionner les <strong>60 cartes différentes</strong> du jeu : 20 cartes basiques et 20 cartes spéciales avec un Défi spécial dans 5 catégories d'intérieur (Créatif, Jeux de société, Précision, Cuisine et Espace de vie), 1 carte Jeux d'extérieur en bois et de lancer, 1 carte Sport d'extérieur, 1 carte Records d'échanges, 12 cartes Banco, la carte Hasard, 3 cartes Quiz (Cuisine, Art, Sport) et la carte L'aidant et l'aidé.</p>
       <h3>Avant de commencer</h3>
       <ul>
         <li>Annonce toujours ton activité à l'adulte ou à l'observateur <strong>avant</strong> de commencer, et réalise-la en respectant les contraintes écrites sur la carte. Pour une carte spéciale, annonce aussi son <strong>Défi spécial</strong>, qui pimente l'activité.</li>
-        <li>Tu as de la <strong>liberté selon le matériel disponible et les contraintes de chacun</strong>, à la maison comme en salle de classe : si tu n'as pas précisément le matériel indiqué dans le titre, l'<strong>alternative écrite sous le titre</strong> de la carte te permet de jouer quand même.</li>
+        <li>Tu as de la <strong>liberté selon le matériel disponible et les contraintes de chacun</strong>, à la maison comme en salle de classe, dans la cour comme au parc : si tu n'as pas précisément le matériel indiqué, l'<strong>alternative écrite sous le titre</strong> de la carte te permet de jouer quand même. Les jeux d'extérieur se font <strong>selon les moyens à disposition des joueurs</strong>.</li>
         <li>À la fin, valide ton résultat sur le site. Tu peux rejouer la même carte plusieurs fois : elle apparaîtra à chaque fois dans tes Réussites ou tes Tentatives, et ses points s'ajouteront à chaque fois.</li>
         <li>Une activité seulement tentée, pas terminée ou pas présentée, vaut <strong>0 point</strong> et ne fait pas entrer la carte dans ta collection.</li>
       </ul>
@@ -97,25 +104,38 @@
       <ul>
         <li><strong>Jeux de société et Précision</strong> (partie jouée jusqu'au bout) : <strong>victoire 100 points, égalité 50 points, défaite 10 points</strong>, tentée 0 point.</li>
         <li><strong>Créatif, Cuisine et Espace de vie</strong> : <strong>100 points</strong> quand l'activité est terminée et <strong>présentée à l'observateur</strong>, qui peut poser des questions pendant 1 minute. Cela peut prendre plusieurs jours. Tentée ou non présentée : 0 point.</li>
+        <li><strong>Records d'échanges</strong> : dans les sports qui le permettent, <strong>volley, sports de raquette ou toute autre activité physique permettant des records d'échanges</strong>, annonce le sport et le record visé avant de commencer, compte les échanges réussis jusqu'à la chute ou l'arrêt du jeu, puis saisis ton record sur le site : tu gagnes <strong>ton record d'échanges réussi multiplié par 10</strong> en points, et la carte entre dans ta collection dès la validation. Pas de record réussi : 0 point.</li>
+        <li><strong>Jeux d'extérieur en bois et de lancer</strong> (Mölkky, Kubb, Wicked Wood ou cornhole, palet… ou tout autre jeu, selon vos moyens) et <strong>Sport d'extérieur</strong> (volley, foot, badminton, tennis, tennis de table… ou toute autre activité physique extérieure, selon vos moyens) : annonce ton jeu ou ton match <strong>avant</strong> de commencer, joue jusqu'au bout : <strong>victoire 100 points, égalité 50 points, défaite 10 points</strong>, partie pas terminée 0 point. Ces deux cartes peuvent être jouées en <strong>Banco</strong>.</li>
+      </ul>
+      <h3>Les cartes Quiz 🧠</h3>
+      <ul>
+        <li>Choisis ton thème, <strong>Cuisine, Art</strong> (tous les arts) <strong>ou Sport</strong>, ou laisse la <strong>carte Hasard choisir le thème à ta place</strong>.</li>
+        <li><strong>10 questions</strong> tirées au hasard, <strong>renouvelées à chaque partie</strong> sans retomber sur les mêmes tant que la banque du thème n'est pas épuisée. Questions pour <strong>enfants et pour adultes mélangées</strong> : c'est le hasard du tirage qui décide.</li>
+        <li><strong>10 points par bonne réponse, 1000 points si tu fais 10 sur 10.</strong> La carte Quiz entre dans ta collection dès <strong>5 bonnes réponses sur 10</strong>.</li>
+      </ul>
+      <h3>La carte L'aidant et l'aidé 🤝</h3>
+      <ul>
+        <li>Réalise une carte du jeu <strong>avec un autre joueur</strong> : l'aidant a <strong>déjà validé</strong> cette carte, l'aidé ne l'a <strong>pas encore validée</strong>. Vous jouez ensemble, l'aidant aide l'aidé, et vous allez jusqu'au bout de l'activité.</li>
+        <li><strong>1000 points pour l'aidant et 1000 points pour l'aidé</strong>, et la carte L'aidant et l'aidé entre dans la collection des deux joueurs. Chacun valide sur son compte, en indiquant la carte réalisée ensemble et son rôle.</li>
       </ul>
       <h3>La collection et le classement</h3>
       <ul>
-        <li>Chaque carte validée autrement qu'en Tentée rejoint ta collection : victoire, égalité, défaite partie terminée, ou activité présentée. Une carte rejouée ne compte qu'<strong>une seule fois</strong> dans ton nombre de cartes différentes collectionnées, sur 51, mais elle rapporte ses points à chaque validation.</li>
+        <li>Chaque carte validée autrement qu'en Tentée rejoint ta collection : victoire, égalité, défaite partie terminée, activité présentée, Quiz réussi avec au moins 5 bonnes réponses, record d'échanges validé, ou carte L'aidant et l'aidé réalisée ensemble. Une carte rejouée ne compte qu'<strong>une seule fois</strong> dans ton nombre de cartes différentes collectionnées, sur 60, mais elle rapporte ses points à chaque validation.</li>
         <li>Le <strong>classement des participants</strong> est trié d'abord par les points gagnés. À égalité de points, celui qui a collectionné le plus de cartes différentes passe devant.</li>
       </ul>
       <h3>Les cartes Banco : la prise de risque ! 🎲</h3>
       <ul>
-        <li>Il y a un Banco par catégorie et par série : 5 Banco basiques et 5 Banco spéciaux. Choisis une carte de la <strong>même catégorie et de la même série</strong> que ton Banco, et annonce ton choix et ton Banco <strong>avant</strong> de commencer, jamais après coup.</li>
+        <li>Il y a un Banco par catégorie et par série : 5 Banco basiques, 5 Banco spéciaux, le <strong>Banco Jeux en bois</strong> et le <strong>Banco Sport d'extérieur</strong>. Choisis une carte de la <strong>même catégorie et de la même série</strong> que ton Banco, et annonce ton choix et ton Banco <strong>avant</strong> de commencer, jamais après coup.</li>
         <li>Le Banco <strong>remplace</strong> les points normaux de la carte choisie : on ne cumule pas les deux.</li>
-        <li>Banco réussi : le score de la carte choisie est <strong>multiplié par 10</strong>. Pour les jeux de société et la précision, victoire 100 devient 1000, égalité 50 devient 500, défaite 10 devient 100. Pour le créatif, la cuisine et l'espace de vie, présentée 100 devient 1000.</li>
+        <li>Banco réussi : le score de la carte choisie est <strong>multiplié par 10</strong>. Victoire 100 devient 1000, égalité 50 devient 500, défaite 10 devient 100. Pour le créatif, la cuisine et l'espace de vie, présentée 100 devient 1000.</li>
         <li>Banco raté : tu <strong>perds 100 points</strong>.</li>
         <li>Un Banco réussi fait entrer dans ta collection la <strong>carte Banco et la carte choisie</strong>. Un Banco raté ne collectionne rien.</li>
       </ul>
       <h3>La carte Hasard : le grand tirage ! ❓</h3>
       <ul>
-        <li>Clique sur la carte Hasard : elle désigne <strong>au hasard</strong> une carte parmi les <strong>20 cartes basiques</strong> à réaliser.</li>
+        <li>Clique sur la carte Hasard : elle désigne <strong>au hasard</strong> une carte parmi les <strong>20 cartes basiques</strong> à réaliser. Elle peut aussi <strong>choisir le thème d'un Quiz à ta place</strong> : Cuisine, Art ou Sport.</li>
         <li>Annonce la carte désignée à l'observateur et réalise-la en respectant ses contraintes. Impossible de changer de carte !</li>
-        <li>Le Hasard <strong>remplace</strong> les points normaux de la carte désignée : on ne cumule pas les deux. Le score de la carte désignée dépend de ton résultat : pour les jeux de société et la précision, victoire 100, égalité 50, défaite 10 ; pour le créatif, la cuisine et l'espace de vie, présentée 100.</li>
+        <li>Le Hasard <strong>remplace</strong> les points normaux de la carte désignée : on ne cumule pas les deux. Le score de la carte désignée dépend de ton résultat : pour les jeux de société et la précision, victoire 100, égalité 50, défaite 10 ; pour le créatif, la cuisine et l'espace de vie, présentée 100. Pour un Quiz au thème tiré par le Hasard, les points du Quiz s'appliquent normalement.</li>
         <li>Hasard réussi : le score de la carte désignée est <strong>multiplié par 100</strong> (victoire ou présentée : 10000 points !). Hasard raté : tu gagnes le score de la carte désignée <strong>divisé par 100</strong>.</li>
         <li>Un Hasard réussi fait entrer dans ta collection la <strong>carte Hasard et la carte désignée</strong>. Un Hasard raté ne collectionne rien.</li>
       </ul>
