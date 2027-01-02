@@ -1,0 +1,2168 @@
+{
+ "cuisine": [
+  {
+   "q": "Quel fruit jaune et courbé les singes adorent-ils ?",
+   "choices": [
+    "La pomme",
+    "La banane",
+    "La poire",
+    "Le raisin"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Avec quoi fait-on une omelette ?",
+   "choices": [
+    "Des œufs",
+    "Du lait",
+    "De la farine",
+    "Du riz"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel légume orange est apprécié des lapins ?",
+   "choices": [
+    "Le poireau",
+    "La courgette",
+    "La carotte",
+    "L'oignon"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "Que met-on dans un verre pour boire le plus simplement ?",
+   "choices": [
+    "De l'huile",
+    "De l'eau",
+    "Du vinaigre",
+    "De la farine"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel ustensile sert à couper le pain ?",
+   "choices": [
+    "La cuillère",
+    "La fourchette",
+    "Le couteau",
+    "Le fouet"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "De quelle couleur est une tomate bien mûre ?",
+   "choices": [
+    "Verte",
+    "Bleue",
+    "Rouge",
+    "Violette"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "Quel ingrédient rend les gâteaux sucrés ?",
+   "choices": [
+    "Le sel",
+    "Le sucre",
+    "Le poivre",
+    "Le citron"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Que boit-on le matin avec des céréales, souvent ?",
+   "choices": [
+    "Du lait",
+    "De la soupe",
+    "Du jus de tomate",
+    "De l'huile"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel fromage a de grands trous ?",
+   "choices": [
+    "Le camembert",
+    "L'emmental",
+    "Le chèvre",
+    "Le roquefort"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Avec quel fruit fait-on du jus d'orange ?",
+   "choices": [
+    "La pomme",
+    "L'orange",
+    "La fraise",
+    "Le melon"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel est l'ingrédient principal du pain ?",
+   "choices": [
+    "Le riz",
+    "La farine de blé",
+    "Le maïs",
+    "La pomme de terre"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Que faut-il ajouter à la pâte pour qu'un gâteau gonfle ?",
+   "choices": [
+    "De la levure",
+    "Du sel",
+    "Du lait froid",
+    "De l'huile"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel plat italien est une pâte plate garnie de tomate et de fromage ?",
+   "choices": [
+    "Les spaghettis",
+    "La pizza",
+    "Le risotto",
+    "La lasagne"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel légume vert ressemble à un petit arbre ?",
+   "choices": [
+    "Le brocoli",
+    "Le concombre",
+    "Le haricot",
+    "Le petit pois"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on la cuisson dans l'eau bouillante ?",
+   "choices": [
+    "Griller",
+    "Rôtir",
+    "Bouillir",
+    "Frire"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "Quel fruit rouge a des graines à l'extérieur ?",
+   "choices": [
+    "La cerise",
+    "La fraise",
+    "La framboise",
+    "La prune"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Que mange-t-on traditionnellement à la Chandeleur ?",
+   "choices": [
+    "Des crêpes",
+    "Une galette",
+    "Des œufs en chocolat",
+    "Une bûche"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel poisson est souvent mis en boîte avec de l'huile ?",
+   "choices": [
+    "Le saumon",
+    "La sardine",
+    "La truite",
+    "Le cabillaud"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quelle épice jaune colore le curry ?",
+   "choices": [
+    "Le paprika",
+    "Le curcuma",
+    "La cannelle",
+    "Le cumin"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel dessert glacé peut être à la vanille ou au chocolat ?",
+   "choices": [
+    "Le flan",
+    "La glace",
+    "La mousse",
+    "Le tiramisu"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Que signifie « émincer » un oignon ?",
+   "choices": [
+    "Le couper en fines lamelles",
+    "Le faire bouillir",
+    "Le râper",
+    "Le congeler"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel est le nom de la sauce à base de jaune d'œuf, moutarde et huile ?",
+   "choices": [
+    "La béchamel",
+    "La mayonnaise",
+    "La vinaigrette",
+    "Le coulis"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quelle céréale est à la base du risotto ?",
+   "choices": [
+    "Le blé",
+    "Le riz",
+    "L'avoine",
+    "Le quinoa"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel fruit est l'ingrédient principal du guacamole ?",
+   "choices": [
+    "La mangue",
+    "L'avocat",
+    "La banane",
+    "Le kiwi"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "À quelle température l'eau bout-elle au niveau de la mer ?",
+   "choices": [
+    "80 °C",
+    "90 °C",
+    "100 °C",
+    "120 °C"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "Quel fromage français est affiné dans les caves de Roquefort ?",
+   "choices": [
+    "Le comté",
+    "Le roquefort",
+    "Le brie",
+    "Le cantal"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Que désigne un « bain-marie » ?",
+   "choices": [
+    "Une cuisson douce dans un récipient plongé dans l'eau chaude",
+    "Un bain pour laver les légumes",
+    "Une marinade au vin",
+    "Une cuisson au four très chaud"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel ingrédient donne sa couleur verte au pesto ?",
+   "choices": [
+    "Le persil",
+    "Le basilic",
+    "La menthe",
+    "La coriandre"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quelle pâte feuilletée garnie de crème d'amande mange-t-on à l'Épiphanie ?",
+   "choices": [
+    "La galette des rois",
+    "La tarte Tatin",
+    "Le millefeuille",
+    "La brioche"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel est le plat national espagnol au riz et au safran ?",
+   "choices": [
+    "La paella",
+    "Le gaspacho",
+    "La tortilla",
+    "Le ceviche"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Que veut dire « blanchir » un légume ?",
+   "choices": [
+    "Le peindre en blanc",
+    "Le plonger brièvement dans l'eau bouillante",
+    "Le saler beaucoup",
+    "Le laisser au soleil"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel agrume parfume la tarte au citron ?",
+   "choices": [
+    "L'orange",
+    "Le pamplemousse",
+    "Le citron",
+    "La mandarine"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "Quelle viande entre dans un bœuf bourguignon ?",
+   "choices": [
+    "Le porc",
+    "Le bœuf",
+    "Le veau",
+    "L'agneau"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on les pâtes en forme de petits tubes ?",
+   "choices": [
+    "Les penne",
+    "Les tagliatelles",
+    "Les vermicelles",
+    "Les coquillettes"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel ustensile sert à égoutter les pâtes ?",
+   "choices": [
+    "La passoire",
+    "La louche",
+    "L'écumoire",
+    "Le chinois"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quelle herbe parfume souvent les pizzas et les sauces tomate ?",
+   "choices": [
+    "L'origan",
+    "L'estragon",
+    "L'aneth",
+    "La sauge"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Que contient une quiche lorraine traditionnelle ?",
+   "choices": [
+    "Du jambon et des champignons",
+    "Des lardons",
+    "Du saumon",
+    "Des épinards"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel fruit sec est écrasé pour faire de la poudre d'amande ?",
+   "choices": [
+    "La noisette",
+    "L'amande",
+    "La noix",
+    "La pistache"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quelle est la base d'une béchamel ?",
+   "choices": [
+    "Beurre, farine et lait",
+    "Œufs et crème",
+    "Tomate et oignon",
+    "Huile et citron"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel légume est l'ingrédient principal d'une ratatouille avec la courgette et l'aubergine ?",
+   "choices": [
+    "Le poivron",
+    "Le chou",
+    "La carotte",
+    "Le navet"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on un œuf cuit 3 minutes dans sa coquille ?",
+   "choices": [
+    "Un œuf dur",
+    "Un œuf à la coque",
+    "Un œuf mollet",
+    "Un œuf poché"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quelle boisson chaude est faite de feuilles infusées ?",
+   "choices": [
+    "Le café",
+    "Le thé",
+    "Le chocolat",
+    "Le lait"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel pays est célèbre pour ses sushis ?",
+   "choices": [
+    "La Chine",
+    "Le Japon",
+    "La Thaïlande",
+    "La Corée"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Que signifie « mijoter » ?",
+   "choices": [
+    "Cuire lentement à feu doux",
+    "Cuire très fort et vite",
+    "Mélanger au fouet",
+    "Laisser refroidir"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel est le principal liquide d'une pâte à crêpes, avec la farine et les œufs ?",
+   "choices": [
+    "Le lait",
+    "Le jus d'orange",
+    "L'eau gazeuse uniquement",
+    "Le bouillon"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quelle sauce accompagne traditionnellement les frites en Belgique, avec la mayonnaise ?",
+   "choices": [
+    "La sauce andalouse",
+    "La sauce béarnaise",
+    "La sauce tartare uniquement",
+    "La sauce poivre"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel est le nom du petit pain rond américain garni d'un steak haché ?",
+   "choices": [
+    "Le hot-dog",
+    "Le hamburger",
+    "Le bagel",
+    "Le muffin"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quelle partie de l'œuf est jaune ?",
+   "choices": [
+    "Le blanc",
+    "Le jaune",
+    "La coquille",
+    "La membrane"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel légume pique les yeux quand on le coupe ?",
+   "choices": [
+    "L'oignon",
+    "La tomate",
+    "Le concombre",
+    "La laitue"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Que met-on sur une tartine le matin, souvent avec de la confiture ?",
+   "choices": [
+    "Du beurre",
+    "Du fromage râpé",
+    "De la moutarde",
+    "Du ketchup"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quelle cuisson utilise une poêle avec un peu de matière grasse ?",
+   "choices": [
+    "La cuisson à la vapeur",
+    "La cuisson à la poêle",
+    "La cuisson au bain-marie",
+    "La cuisson à l'étouffée"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel fruit a une peau rugueuse et une couronne de feuilles ?",
+   "choices": [
+    "L'ananas",
+    "La mangue",
+    "Le litchi",
+    "La papaye"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on le repas du soir ?",
+   "choices": [
+    "Le petit-déjeuner",
+    "Le déjeuner",
+    "Le dîner",
+    "Le goûter"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "Quel ingrédient est indispensable pour faire du caramel ?",
+   "choices": [
+    "Le sucre",
+    "La farine",
+    "Le lait",
+    "Les œufs"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quelle est la spécialité bretonne salée à la farine de sarrasin ?",
+   "choices": [
+    "La crêpe sucrée",
+    "La galette de sarrasin",
+    "Le kouign-amann",
+    "Le far breton"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Que désigne « al dente » pour des pâtes ?",
+   "choices": [
+    "Très molles",
+    "Juste cuites, encore un peu fermes",
+    "Crues",
+    "Grillées"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel champignon parfume les plats de fête et coûte très cher ?",
+   "choices": [
+    "Le champignon de Paris",
+    "La truffe",
+    "Le cèpe",
+    "La girolle"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quelle huile est typique de la cuisine méditerranéenne ?",
+   "choices": [
+    "L'huile de colza",
+    "L'huile d'olive",
+    "L'huile de noix",
+    "L'huile de pépins de raisin"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on l'action de couper en petits cubes réguliers ?",
+   "choices": [
+    "Émincer",
+    "Ciseler",
+    "Tailler en dés",
+    "Hacher"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "Quel dessert italien est fait de mascarpone, café et cacao ?",
+   "choices": [
+    "La panna cotta",
+    "Le tiramisu",
+    "Le cannoli",
+    "La cassata"
+   ],
+   "correct": [
+    1
+   ]
+  }
+ ],
+ "art": [
+  {
+   "q": "Avec quoi dessine-t-on le plus souvent sur une feuille ?",
+   "choices": [
+    "Un crayon",
+    "Une fourchette",
+    "Un marteau",
+    "Une brosse à dents"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quelles sont les trois couleurs primaires en peinture ?",
+   "choices": [
+    "Rouge, bleu, jaune",
+    "Vert, orange, violet",
+    "Noir, blanc, gris",
+    "Rose, marron, turquoise"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel instrument a des touches noires et blanches ?",
+   "choices": [
+    "La guitare",
+    "Le piano",
+    "La flûte",
+    "Le tambour"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Que fait un danseur sur scène ?",
+   "choices": [
+    "Il chante",
+    "Il danse",
+    "Il peint",
+    "Il sculpte"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel animal est souvent dessiné avec de grandes oreilles ?",
+   "choices": [
+    "Le lapin",
+    "Le poisson",
+    "Le serpent",
+    "La tortue"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Combien de notes y a-t-il dans la gamme do, ré, mi, fa, sol, la, si ?",
+   "choices": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "Quel outil utilise un peintre pour étaler la peinture ?",
+   "choices": [
+    "Un pinceau",
+    "Un tournevis",
+    "Une pelle",
+    "Un peigne"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Où regarde-t-on un film sur grand écran ?",
+   "choices": [
+    "À la bibliothèque",
+    "Au cinéma",
+    "À la piscine",
+    "Au marché"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel instrument souffle-t-on pour en jouer ?",
+   "choices": [
+    "Le violon",
+    "La trompette",
+    "La batterie",
+    "La harpe"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Que mélange-t-on pour obtenir du vert en peinture ?",
+   "choices": [
+    "Rouge et blanc",
+    "Bleu et jaune",
+    "Noir et jaune",
+    "Rouge et bleu"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Qui a peint la Joconde ?",
+   "choices": [
+    "Vincent van Gogh",
+    "Léonard de Vinci",
+    "Pablo Picasso",
+    "Claude Monet"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel artiste a peint « La Nuit étoilée » ?",
+   "choices": [
+    "Paul Cézanne",
+    "Vincent van Gogh",
+    "Henri Matisse",
+    "Edgar Degas"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on une histoire racontée en cases dessinées ?",
+   "choices": [
+    "Un roman",
+    "Une bande dessinée",
+    "Un poème",
+    "Une pièce de théâtre"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel instrument à cordes se joue avec un archet ?",
+   "choices": [
+    "La guitare",
+    "Le violon",
+    "Le banjo",
+    "La mandoline"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Qui a composé « La Flûte enchantée » ?",
+   "choices": [
+    "Beethoven",
+    "Mozart",
+    "Bach",
+    "Chopin"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel sculpteur a créé « Le Penseur » ?",
+   "choices": [
+    "Auguste Rodin",
+    "Michel-Ange",
+    "Alberto Giacometti",
+    "Camille Claudel"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Dans quel art utilise-t-on des pointes et des tutus ?",
+   "choices": [
+    "Le hip-hop",
+    "La danse classique",
+    "Le tango",
+    "La salsa"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Qui a écrit « Le Petit Prince », qu'il a aussi illustré ?",
+   "choices": [
+    "Antoine de Saint-Exupéry",
+    "Jules Verne",
+    "Victor Hugo",
+    "Charles Perrault"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel peintre français est le maître de l'impressionnisme avec « Impression, soleil levant » ?",
+   "choices": [
+    "Claude Monet",
+    "Édouard Manet",
+    "Pierre-Auguste Renoir",
+    "Paul Gauguin"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on l'art de plier le papier ?",
+   "choices": [
+    "L'origami",
+    "Le kirigami seulement",
+    "Le collage",
+    "La mosaïque"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel instrument de musique est surnommé « le roi des instruments » ?",
+   "choices": [
+    "Le piano",
+    "L'orgue",
+    "Le violoncelle",
+    "La clarinette"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Qui a peint le plafond de la chapelle Sixtine ?",
+   "choices": [
+    "Raphaël",
+    "Michel-Ange",
+    "Léonard de Vinci",
+    "Le Titien"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel genre de spectacle mélange chant, danse et théâtre, comme « Le Roi Lion » sur scène ?",
+   "choices": [
+    "L'opéra",
+    "La comédie musicale",
+    "Le ballet",
+    "Le cirque"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quelle technique consiste à assembler de petits morceaux colorés pour former une image ?",
+   "choices": [
+    "La mosaïque",
+    "L'aquarelle",
+    "La gravure",
+    "Le fusain"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Qui a composé la « Neuvième Symphonie » avec l'Ode à la joie ?",
+   "choices": [
+    "Mozart",
+    "Beethoven",
+    "Haydn",
+    "Schubert"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel artiste espagnol a peint « Guernica » ?",
+   "choices": [
+    "Salvador Dalí",
+    "Pablo Picasso",
+    "Joan Miró",
+    "Francisco de Goya"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on un dessin rapide fait pour préparer une œuvre ?",
+   "choices": [
+    "Une esquisse",
+    "Une fresque",
+    "Une nature morte",
+    "Un portrait"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel instrument traditionnel écossais se joue en soufflant dans un sac ?",
+   "choices": [
+    "La cornemuse",
+    "Le hautbois",
+    "La clarinette",
+    "Le basson"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Qui est l'auteur des « Fables » avec le Corbeau et le Renard ?",
+   "choices": [
+    "Jean de La Fontaine",
+    "Molière",
+    "Racine",
+    "Corneille"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel mouvement artistique est associé à Salvador Dalí et ses montres molles ?",
+   "choices": [
+    "Le cubisme",
+    "Le surréalisme",
+    "Le fauvisme",
+    "Le romantisme"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Dans un orchestre, qui dirige les musiciens avec une baguette ?",
+   "choices": [
+    "Le soliste",
+    "Le chef d'orchestre",
+    "Le premier violon",
+    "Le régisseur"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quelle danse argentine se danse en couple, très proche ?",
+   "choices": [
+    "La valse",
+    "Le tango",
+    "Le rock",
+    "La samba"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel matériau utilise-t-on le plus souvent pour sculpter des statues antiques ?",
+   "choices": [
+    "Le marbre",
+    "Le plastique",
+    "Le carton",
+    "Le verre"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Qui a réalisé le film d'animation « Le Voyage de Chihiro » ?",
+   "choices": [
+    "Hayao Miyazaki",
+    "Walt Disney",
+    "Tim Burton",
+    "Nick Park"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on une peinture qui représente des objets immobiles, comme des fruits ?",
+   "choices": [
+    "Un paysage",
+    "Une nature morte",
+    "Un portrait",
+    "Une marine"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel poète a écrit « Demain, dès l'aube » ?",
+   "choices": [
+    "Victor Hugo",
+    "Arthur Rimbaud",
+    "Paul Verlaine",
+    "Charles Baudelaire"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quelle famille d'instruments comprend la trompette, le cor et le trombone ?",
+   "choices": [
+    "Les cordes",
+    "Les cuivres",
+    "Les bois",
+    "Les percussions"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Qui a peint « Les Tournesols » ?",
+   "choices": [
+    "Vincent van Gogh",
+    "Paul Gauguin",
+    "Henri Rousseau",
+    "Amedeo Modigliani"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel art du spectacle utilise des marionnettes, comme Guignol ?",
+   "choices": [
+    "Le théâtre de marionnettes",
+    "L'opéra",
+    "Le mime",
+    "La prestidigitation"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on la personne qui écrit les paroles d'une chanson ?",
+   "choices": [
+    "Le compositeur",
+    "Le parolier",
+    "L'interprète",
+    "L'arrangeur"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel architecte a conçu la pyramide du Louvre ?",
+   "choices": [
+    "Le Corbusier",
+    "Ieoh Ming Pei",
+    "Gustave Eiffel",
+    "Jean Nouvel"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quelle technique de peinture utilise des pigments délayés dans l'eau ?",
+   "choices": [
+    "La peinture à l'huile",
+    "L'aquarelle",
+    "La gouache épaisse seulement",
+    "L'acrylique"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Qui a sculpté la statue de la Liberté ?",
+   "choices": [
+    "Auguste Bartholdi",
+    "Auguste Rodin",
+    "Aristide Maillol",
+    "Antoine Bourdelle"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel genre musical né à La Nouvelle-Orléans repose sur l'improvisation ?",
+   "choices": [
+    "Le blues seulement",
+    "Le jazz",
+    "Le rock",
+    "La country"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on un acteur qui joue sans parler, avec des gestes ?",
+   "choices": [
+    "Un mime",
+    "Un clown",
+    "Un conteur",
+    "Un chanteur"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel peintre a découpé des papiers colorés à la fin de sa vie, comme « Le Nu bleu » ?",
+   "choices": [
+    "Henri Matisse",
+    "Pablo Picasso",
+    "Georges Braque",
+    "Fernand Léger"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Qui a écrit la pièce « Le Malade imaginaire » ?",
+   "choices": [
+    "Molière",
+    "Racine",
+    "Corneille",
+    "Marivaux"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel instrument à percussion se frappe avec des baguettes et a une caisse claire ?",
+   "choices": [
+    "Le tambour",
+    "Le xylophone",
+    "Les cymbales",
+    "Le triangle"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quelle est la forme d'un sonnet en poésie ?",
+   "choices": [
+    "10 vers",
+    "14 vers",
+    "20 vers",
+    "8 vers"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Qui a peint « La Liberté guidant le peuple » ?",
+   "choices": [
+    "Eugène Delacroix",
+    "Théodore Géricault",
+    "Jacques-Louis David",
+    "Gustave Courbet"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on l'art de raconter des histoires avec des images animées ?",
+   "choices": [
+    "Le cinéma d'animation",
+    "La photographie",
+    "La bande dessinée",
+    "Le théâtre d'ombres"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel chanteur français a interprété « Ne me quitte pas » ?",
+   "choices": [
+    "Jacques Brel",
+    "Georges Brassens",
+    "Léo Ferré",
+    "Charles Aznavour"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quelle danse brésilienne très rythmée est la star du carnaval de Rio ?",
+   "choices": [
+    "La salsa",
+    "La samba",
+    "La rumba",
+    "Le tango"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Qui a créé le personnage de Tintin ?",
+   "choices": [
+    "René Goscinny",
+    "Hergé",
+    "Albert Uderzo",
+    "André Franquin"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel matériau souple les potiers façonnent-ils sur un tour ?",
+   "choices": [
+    "L'argile",
+    "Le plâtre sec",
+    "La cire",
+    "Le sable"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on une œuvre d'art peinte directement sur un mur ?",
+   "choices": [
+    "Une fresque",
+    "Une toile",
+    "Un panneau",
+    "Une estampe"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel compositeur français a écrit « Clair de lune » ?",
+   "choices": [
+    "Claude Debussy",
+    "Maurice Ravel",
+    "Gabriel Fauré",
+    "Erik Satie"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Qui est la sculptrice, élève de Rodin, auteur de « L'Âge mûr » ?",
+   "choices": [
+    "Camille Claudel",
+    "Niki de Saint Phalle",
+    "Louise Bourgeois",
+    "Germaine Richier"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel art japonais consiste à arranger les fleurs ?",
+   "choices": [
+    "L'ikebana",
+    "Le bonsaï",
+    "Le sumi-e",
+    "Le kintsugi"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on le texte d'une pièce de théâtre que les acteurs apprennent ?",
+   "choices": [
+    "Le scénario",
+    "Le texte ou la pièce",
+    "La partition",
+    "Le livret d'opéra seulement"
+   ],
+   "correct": [
+    1
+   ]
+  }
+ ],
+ "sport": [
+  {
+   "q": "Avec quoi joue-t-on au football ?",
+   "choices": [
+    "Un ballon",
+    "Un volant",
+    "Une raquette",
+    "Un palet"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Combien de joueurs d'une équipe de football sont sur le terrain ?",
+   "choices": [
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "Quel sport se joue avec un volant et des raquettes ?",
+   "choices": [
+    "Le tennis",
+    "Le badminton",
+    "Le squash",
+    "Le ping-pong"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Dans quel sport marque-t-on des paniers ?",
+   "choices": [
+    "Le handball",
+    "Le basket-ball",
+    "Le volley",
+    "Le rugby"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quelle couleur de carte l'arbitre montre-t-il pour expulser un joueur au football ?",
+   "choices": [
+    "Jaune",
+    "Rouge",
+    "Verte",
+    "Bleue"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel sport se pratique dans une piscine en nageant ?",
+   "choices": [
+    "La natation",
+    "L'aviron",
+    "Le surf",
+    "La voile"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Avec quoi frappe-t-on la balle au tennis ?",
+   "choices": [
+    "Un bâton",
+    "Une raquette",
+    "Un gant",
+    "Une crosse"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Combien de temps dure un match de football, sans prolongations ?",
+   "choices": [
+    "60 minutes",
+    "80 minutes",
+    "90 minutes",
+    "120 minutes"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "Quel sport d'hiver consiste à glisser sur la neige avec deux planches aux pieds ?",
+   "choices": [
+    "Le ski",
+    "Le patinage",
+    "Le bobsleigh",
+    "Le hockey"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Au volley, que faut-il faire passer par-dessus le filet ?",
+   "choices": [
+    "Un volant",
+    "Un ballon",
+    "Une balle de tennis",
+    "Un frisbee"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel est le nom du tournoi de tennis sur terre battue à Paris ?",
+   "choices": [
+    "Wimbledon",
+    "Roland-Garros",
+    "L'US Open",
+    "L'Open d'Australie"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Tous les combien d'années ont lieu les Jeux olympiques d'été ?",
+   "choices": [
+    "2 ans",
+    "3 ans",
+    "4 ans",
+    "5 ans"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "Quel sport se joue avec une batte et une balle, très populaire aux États-Unis ?",
+   "choices": [
+    "Le baseball",
+    "Le cricket",
+    "Le golf",
+    "Le hockey"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Au judo, comment appelle-t-on la tenue des combattants ?",
+   "choices": [
+    "Le kimono ou judogi",
+    "Le tutu",
+    "Le maillot",
+    "La combinaison"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Qui a remporté le 400 m haies masculin aux Jeux olympiques de Paris 2024 ?",
+   "choices": [
+    "Rai Benjamin",
+    "Karsten Warholm",
+    "Alison dos Santos",
+    "Clément Ducos"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Dans quel sport utilise-t-on un fleuret, une épée ou un sabre ?",
+   "choices": [
+    "L'escrime",
+    "Le tir à l'arc",
+    "Le pentathlon seulement",
+    "La boxe"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel est le diamètre approximatif d'un panier de basket, en centimètres ?",
+   "choices": [
+    "25 cm",
+    "35 cm",
+    "45 cm",
+    "60 cm"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "Au rugby, combien de points vaut un essai ?",
+   "choices": [
+    "3 points",
+    "5 points",
+    "7 points",
+    "10 points"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel sport consiste à lancer des boules le plus près possible du cochonnet ?",
+   "choices": [
+    "La pétanque",
+    "Le bowling",
+    "Le billard",
+    "Le curling"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Qui a remporté le plus de titres du Grand Chelem en tennis masculin ?",
+   "choices": [
+    "Roger Federer",
+    "Rafael Nadal",
+    "Novak Djokovic",
+    "Pete Sampras"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "Quel nageur français a remporté quatre médailles d'or aux Jeux de Paris 2024 ?",
+   "choices": [
+    "Florent Manaudou",
+    "Léon Marchand",
+    "Maxime Grousset",
+    "Camille Lacourt"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Au tennis de table, combien de points faut-il pour gagner une manche, en principe ?",
+   "choices": [
+    "11 points",
+    "15 points",
+    "21 points",
+    "25 points"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel sport se joue sur glace avec des patins, une crosse et un palet ?",
+   "choices": [
+    "Le hockey sur glace",
+    "Le patinage artistique",
+    "Le curling",
+    "Le bobsleigh"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on le départ d'une course où les coureurs se relaient en se passant un bâton ?",
+   "choices": [
+    "Le marathon",
+    "Le relais",
+    "Le sprint",
+    "Le cross"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel pays a inventé le judo ?",
+   "choices": [
+    "La Chine",
+    "La Corée",
+    "Le Japon",
+    "La Thaïlande"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "Au golf, comment appelle-t-on le fait de mettre la balle dans le trou en un coup de moins que le par ?",
+   "choices": [
+    "Un eagle",
+    "Un birdie",
+    "Un bogey",
+    "Un albatros"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel est le nom de la course cycliste qui traverse la France chaque été ?",
+   "choices": [
+    "Le Tour de France",
+    "Paris-Roubaix",
+    "Le Giro",
+    "La Vuelta"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Combien de joueurs composent une équipe de volley sur le terrain ?",
+   "choices": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel sport de combat se pratique avec des gants et un ring ?",
+   "choices": [
+    "La lutte",
+    "La boxe",
+    "Le karaté",
+    "Le taekwondo"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Au badminton, comment appelle-t-on le projectile à plumes ?",
+   "choices": [
+    "La balle",
+    "Le volant",
+    "Le palet",
+    "La flèche"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel athlète jamaïcain détient le record du monde du 100 m ?",
+   "choices": [
+    "Carl Lewis",
+    "Usain Bolt",
+    "Justin Gatlin",
+    "Tyson Gay"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Dans quel sport marque-t-on des « buts » avec un ballon ovale ?",
+   "choices": [
+    "Le football américain seulement",
+    "Le rugby",
+    "Le handball",
+    "Le water-polo"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel est l'ordre des nages dans un relais 4 nages en natation ?",
+   "choices": [
+    "Papillon, dos, brasse, crawl",
+    "Dos, brasse, papillon, crawl",
+    "Brasse, papillon, dos, crawl",
+    "Crawl, dos, brasse, papillon"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Au handball, combien de joueurs d'une équipe sont sur le terrain ?",
+   "choices": [
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel sport utilise un arc et des flèches pour viser une cible ?",
+   "choices": [
+    "Le tir à l'arc",
+    "L'escrime",
+    "Le lancer du javelot",
+    "Le biathlon seulement"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on un match de football sans aucun but ?",
+   "choices": [
+    "Un match nul vierge, 0-0",
+    "Une défaite",
+    "Un forfait",
+    "Une prolongation"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel est le nom du stade de France, situé à Saint-Denis ?",
+   "choices": [
+    "Le Parc des Princes",
+    "Le Stade de France",
+    "Le Vélodrome",
+    "Le Groupama Stadium"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Au tennis, que signifie un score de « 40-40 » ?",
+   "choices": [
+    "Avantage",
+    "Égalité, ou deuce",
+    "Balle de match",
+    "Jeu gagné"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel sport d'équipe se joue dans l'eau avec un ballon et des buts ?",
+   "choices": [
+    "Le water-polo",
+    "La natation synchronisée",
+    "Le plongeon",
+    "L'aviron"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Qui est le judoka français, triple champion olympique en individuel ?",
+   "choices": [
+    "Teddy Riner",
+    "Clarisse Agbegnenou",
+    "Romane Dicko",
+    "Luka Mkheidze"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Au Mölkky, que faut-il éviter de dépasser pour ne pas retomber à 25 points ?",
+   "choices": [
+    "30 points",
+    "40 points",
+    "50 points",
+    "60 points"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "Dans le jeu du Kubb, quelle pièce au centre faut-il faire tomber en dernier ?",
+   "choices": [
+    "Le roi",
+    "La reine",
+    "Le prince",
+    "Le géant"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Au cornhole, aussi appelé Wicked Wood, que lance-t-on dans le trou de la plaque ?",
+   "choices": [
+    "Des balles de tennis",
+    "Des petits sacs de sable",
+    "Des palets en métal",
+    "Des anneaux"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel est le nom du petit palet cible au jeu du palet ?",
+   "choices": [
+    "Le maître",
+    "Le cochonnet",
+    "Le but",
+    "Le roi"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Combien de kilomètres fait un marathon, environ ?",
+   "choices": [
+    "26 km",
+    "32 km",
+    "42 km",
+    "52 km"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "q": "Quel sport consiste à descendre une rivière en bateau gonflable ?",
+   "choices": [
+    "Le rafting",
+    "Le kayak seulement",
+    "L'aviron",
+    "La voile"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Au basket, combien de points vaut un tir réussi derrière la ligne des 3 points ?",
+   "choices": [
+    "2 points",
+    "3 points",
+    "4 points",
+    "1 point"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel est le nom de la compétition européenne de football des clubs la plus prestigieuse ?",
+   "choices": [
+    "La Ligue Europa",
+    "La Ligue des champions",
+    "La Coupe du monde",
+    "L'Euro"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Dans quel sport les joueurs portent-ils des casques et des épaulières, aux États-Unis ?",
+   "choices": [
+    "Le football américain",
+    "Le baseball",
+    "Le basket",
+    "Le soccer"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on l'épreuve de ski où l'on slalome entre des portes rapprochées ?",
+   "choices": [
+    "La descente",
+    "Le slalom",
+    "Le super-G",
+    "Le saut à ski"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel pongiste français, très jeune, a brillé aux Jeux de Paris 2024 ?",
+   "choices": [
+    "Simon Gauzy",
+    "Félix Lebrun",
+    "Emmanuel Lebesson",
+    "Tristan Flore"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Au volley, combien de touches de balle une équipe peut-elle faire avant de renvoyer ?",
+   "choices": [
+    "2",
+    "3",
+    "4",
+    "Illimitées"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel est le nom du trophée remis au vainqueur du Tournoi des Six Nations de rugby quand il gagne tous ses matchs ?",
+   "choices": [
+    "Le Grand Chelem",
+    "La Triple Couronne seulement",
+    "La Coupe du monde",
+    "Le Bouclier de Brennus"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Dans quel sport utilise-t-on une planche et des vagues ?",
+   "choices": [
+    "Le surf",
+    "Le ski nautique",
+    "Le wakeboard seulement",
+    "La planche à voile seulement"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Combien de sets faut-il gagner pour remporter un match de tennis masculin en Grand Chelem ?",
+   "choices": [
+    "2 sets",
+    "3 sets",
+    "4 sets",
+    "5 sets"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel est le nom de l'épreuve d'athlétisme où l'on lance un long bâton pointu ?",
+   "choices": [
+    "Le lancer du disque",
+    "Le lancer du javelot",
+    "Le lancer du poids",
+    "Le lancer du marteau"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Au football, qui est le seul joueur autorisé à toucher le ballon avec les mains dans sa surface ?",
+   "choices": [
+    "Le capitaine",
+    "Le gardien de but",
+    "Le défenseur central",
+    "L'arbitre"
+   ],
+   "correct": [
+    1
+   ]
+  },
+  {
+   "q": "Quel sport de raquette se joue contre un mur, dans une salle fermée ?",
+   "choices": [
+    "Le squash",
+    "Le padel",
+    "Le tennis",
+    "Le badminton"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Comment appelle-t-on la ligne d'arrivée d'une course cycliste quand plusieurs coureurs arrivent ensemble très vite ?",
+   "choices": [
+    "Un sprint massif",
+    "Une échappée",
+    "Un contre-la-montre",
+    "Une bordure"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "q": "Quel est le nom de la médaille pour la troisième place aux Jeux olympiques ?",
+   "choices": [
+    "L'or",
+    "L'argent",
+    "Le bronze",
+    "Le platine"
+   ],
+   "correct": [
+    2
+   ]
+  }
+ ]
+}

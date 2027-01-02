@@ -1,12 +1,13 @@
-# Les Batostyles et les jeux d'intérieur — version publique
+# Les Batostyles et les jeux d'intérieur et d'extérieur — version publique
 
-Jeu de cartes d'activités d'intérieur à partager avec tes amis par un simple lien, sur le même modèle que Les Batostyles et la lecture.
+Jeu de cartes d'activités d'intérieur et d'extérieur à partager avec tes amis par un simple lien, sur le même modèle que Les Batostyles et la lecture.
 
 - Tes amis ouvrent le lien, s'inscrivent avec leur **prénom, leur nom et un code personnel** qu'ils choisissent (il leur sert à se reconnecter et à retrouver leurs points).
-- Le catalogue contient **51 cartes** : 20 cartes basiques, 20 cartes spéciales avec un Défi spécial, et 10 cartes Banco fluo (un par catégorie et par série) et la carte Hasard, dans 5 catégories : Créatif, Jeux de société, Précision, Cuisine et Espace de vie. Filtres par série et par catégorie, recherche par nom.
+- Le catalogue contient **60 cartes** : 20 cartes basiques et 20 cartes spéciales avec un Défi spécial dans 5 catégories d'intérieur (Créatif, Jeux de société, Précision, Cuisine et Espace de vie), 1 carte Jeux d'extérieur en bois et de lancer, 1 carte Sport d'extérieur, 1 carte Records d'échanges, 12 cartes Banco, la carte Hasard, 3 cartes Quiz (Cuisine, Art, Sport) et la carte L'aidant et l'aidé. Filtres par série et par catégorie, recherche par nom.
 - **Jeux de société et Précision** : Victoire +100, Égalité +50, Défaite +10, Tentée 0. **Créatif, Cuisine et Espace de vie** : Présentée à l'observateur +100, Tentée 0.
 - **Banco** : choisir une carte de la même catégorie et de la même série, annoncer avant de commencer ; réussi, le score de la carte choisie est multiplié par 10 (victoire 1000, égalité 500, défaite 100, présentée 1000) ; raté, −100 points.
-- Chaque joueur voit son **nombre de cartes différentes collectionnées, sur 51**, cartes Banco comprises : toute validation autre que Tentée fait entrer la carte dans la collection, un Banco réussi collectionne la carte Banco et la carte choisie, une carte rejouée ne compte qu'une fois mais rapporte ses points à chaque fois.
+- Chaque joueur voit son **nombre de cartes différentes collectionnées, sur 60**, cartes Banco et Hasard comprises : toute validation autre que Tentée fait entrer la carte dans la collection, un Banco réussi collectionne la carte Banco et la carte choisie, une carte rejouée ne compte qu'une fois mais rapporte ses points à chaque fois.
+- **Extérieur** (bois/lancer et sport, selon les moyens à disposition) : annonce avant, Victoire +100, Égalité +50, Défaite +10, pas terminé 0, Banco possible. **Records d'échanges** (volley, sports de raquette ou toute activité physique permettant des records d'échanges) : saisie du record réussi à la validation, points = record × 10, collection dès validation, pas terminé 0. **Quiz** Cuisine/Art/Sport : 10 questions renouvelées sans répétition par joueur, enfants et adultes mélangés, 10 points par bonne réponse, 1000 si 10/10, collection dès 5/10 ; la carte Hasard peut choisir le thème. **L'aidant et l'aidé** : carte déjà validée par l'aidant réalisée ensemble, 1000 points chacun.
 - **Carte Hasard** : tirage au hasard parmi les 20 cartes basiques ; réussi, le score de la carte désignée est multiplié par 100, raté, il est divisé par 100 ; un Hasard réussi collectionne la carte Hasard et la carte désignée.
 - L'onglet **🏆 Classement** montre le classement des participants selon les points gagnés (à égalité, le plus de cartes différentes collectionnées passe devant).
 - L'onglet **📜 Règles du jeu** est en haut de la page, visible aussi avant la connexion.
@@ -17,7 +18,7 @@ Les comptes et les points de ce site sont **indépendants** de ceux des autres s
 ## Mettre le jeu en ligne (nouveau dépôt GitHub + nouveau service Render)
 
 1. Sur GitHub, crée un **nouveau dépôt public** nommé `batostyles-et-les-jeux-interieur`.
-2. Dépose-y le **contenu** du dossier extrait du ZIP, fichiers et dossier `public/` ensemble, en les **glissant-déposant** dans la page du dépôt (le sélecteur de fichiers aplatit le dossier `public`). Ne dépose ni le ZIP lui-même, ni le dossier extérieur. Tu dois voir à la racine : `server.js`, `cards.json`, `package.json`, `README.md`, `.env.example`, `.gitignore` et le dossier `public/` (qui contient `index.html`, `app.js`, `style.css` et le dossier `cards/` avec les 51 images). N'envoie **jamais** de fichier `.env` ni de vrai mot de passe dans GitHub.
+2. Dépose-y le **contenu** du dossier extrait du ZIP, fichiers et dossier `public/` ensemble, en les **glissant-déposant** dans la page du dépôt (le sélecteur de fichiers aplatit le dossier `public`). Ne dépose ni le ZIP lui-même, ni le dossier extérieur. Tu dois voir à la racine : `server.js`, `cards.json`, `quiz-questions.json`, `package.json`, `README.md`, `.env.example`, `.gitignore` et le dossier `public/` (qui contient `index.html`, `app.js`, `style.css` et le dossier `cards/` avec les 60 images). N'envoie **jamais** de fichier `.env` ni de vrai mot de passe dans GitHub.
 3. Sur Render : **New → Web Service**, puis onglet **Public Git Repository** et colle l'adresse du dépôt : https://github.com/Jerem10036/batostyles-et-les-jeux-interieur
 4. Réglages du service :
    - **Name** : `batostyles-et-les-jeux-interieur` (ce sera le début de l'adresse du site)

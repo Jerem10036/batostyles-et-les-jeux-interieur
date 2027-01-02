@@ -1,9 +1,13 @@
 {
-  "description": "Les Batostyles et les jeux d'intérieur — 51 cartes d'activités d'intérieur à valider, avec classement des participants.",
-  "engines": { "node": ">=18" },
+  "description": "Les Batostyles et les jeux d'intérieur et d'extérieur — 60 cartes d'activités à valider, avec Quiz, classement des participants.",
+  "engines": {
+    "node": ">=18"
+  },
   "main": "server.js",
   "name": "batostyles-et-les-jeux-interieur",
   "private": true,
-  "scripts": { "start": "node server.js" },
-  "version": "1.0.0"
+  "scripts": {
+    "start": "node server.js"
+  },
+  "version": "2.0.0"
 }

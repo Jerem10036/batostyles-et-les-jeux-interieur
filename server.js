@@ -1,6 +1,6 @@
 'use strict';
 /*
- * Les Batostyles et les jeux d\'intérieur — version publique autonome.
+ * Les Batostyles et les jeux d\'intérieur et d\'extérieur — version publique autonome.
  * Serveur Node.js sans aucune dépendance externe.
  * Variables d'environnement :
  *   PORT           port d'écoute (fourni par l'hébergeur, défaut 3000)
@@ -19,15 +19,23 @@ const DATA_FILE = process.env.DATA_FILE
   : path.join(__dirname, 'data.json');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const CARDS = JSON.parse(fs.readFileSync(path.join(__dirname, 'cards.json'), 'utf8'));
+// Banque de questions Quiz : lue côté serveur uniquement, jamais servie au navigateur
+// (les bonnes réponses ne doivent pas fuiter).
+let QUIZ_QUESTIONS = {};
+try {
+  QUIZ_QUESTIONS = JSON.parse(fs.readFileSync(path.join(__dirname, 'quiz-questions.json'), 'utf8'));
+} catch (err) {
+  console.error('Banque de questions Quiz illisible :', err.message);
+}
 const CARD_BY_KEY = new Map(CARDS.map((c) => [c.key, c]));
-// Les 51 cartes comptent dans la collection, cartes Banco comprises.
+// Les 60 cartes comptent dans la collection, cartes Banco et Hasard comprises.
 const COLLECTIBLE_CARDS = CARDS;
 const COLLECTIBLE_KEYS = new Set(COLLECTIBLE_CARDS.map((c) => c.key));
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 30; // 30 jours
 const MAX_BODY = 64 * 1024;
 
 /* ---------------- Persistance (fichier JSON, écritures atomiques) ---------------- */
-let db = { players: [], plays: [], sessions: [] };
+let db = { players: [], plays: [], sessions: [], quizSessions: [], quizSeen: {} };
 function loadDb() {
   try {
     const raw = fs.readFileSync(DATA_FILE, 'utf8');
@@ -36,10 +44,12 @@ function loadDb() {
       players: Array.isArray(parsed.players) ? parsed.players : [],
       plays: Array.isArray(parsed.plays) ? parsed.plays : [],
       sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+      quizSessions: Array.isArray(parsed.quizSessions) ? parsed.quizSessions : [],
+      quizSeen: parsed.quizSeen && typeof parsed.quizSeen === 'object' ? parsed.quizSeen : {},
     };
   } catch (err) {
     if (err.code !== 'ENOENT') console.error('Lecture des données impossible :', err.message);
-    db = { players: [], plays: [], sessions: [] };
+    db = { players: [], plays: [], sessions: [], quizSessions: [], quizSeen: {} };
   }
 }
 let saveQueue = Promise.resolve();
@@ -177,8 +187,8 @@ function nameKey(firstName, lastName) {
   return (firstName + ' ' + lastName).toLocaleLowerCase('fr-FR')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
-const SUCCESS_RESULTS = new Set(['victoire', 'egalite', 'presentee', 'banco-reussi', 'hasard-reussi']);
-const COLLECTING_RESULTS = new Set(['victoire', 'egalite', 'defaite', 'presentee']);
+const SUCCESS_RESULTS = new Set(['victoire', 'egalite', 'presentee', 'banco-reussi', 'hasard-reussi', 'quiz-reussi', 'aidant-aide', 'records-echanges']);
+const COLLECTING_RESULTS = new Set(['victoire', 'egalite', 'defaite', 'presentee', 'quiz-reussi', 'aidant-aide', 'records-echanges']);
 function collectedCardKeys(plays) {
   const keys = new Set();
   for (const play of plays) {
@@ -223,6 +233,7 @@ function publicPlay(play) {
     result: play.result,
     linkedCardKey: play.linkedCardKey || null,
     detail: play.detail || null,
+    record: Number.isInteger(play.record) ? play.record : null,
     points: play.points,
     createdAt: play.createdAt,
   };
@@ -241,8 +252,129 @@ async function handleApi(req, res, url) {
   const route = url.pathname;
   const method = req.method;
 
+  if (route === '/api/health' && method === 'GET') {
+    return sendJson(res, 200, { ok: true, cards: CARDS.length, players: db.players.length });
+  }
+
   if (route === '/api/cards' && method === 'GET') {
     return sendJson(res, 200, { cards: CARDS });
+  }
+
+  /* ----- Quiz : tirage sans répétition et correction côté serveur ----- */
+  if (route === '/api/quiz/start' && method === 'POST') {
+    const player = currentPlayer(req);
+    if (!player) return sendJson(res, 401, { error: 'Connecte-toi pour jouer.' });
+    const body = await readJsonBody(req);
+    let card;
+    const viaHasard = body.hasard === true;
+    if (viaHasard) {
+      // La carte Hasard choisit le thème du Quiz à la place du joueur.
+      const pool = CARDS.filter((c) => c.mode === 'quiz');
+      card = pool[Math.floor(Math.random() * pool.length)];
+    } else {
+      card = CARD_BY_KEY.get(body.cardKey);
+      if (!card || card.mode !== 'quiz') {
+        return sendJson(res, 400, { error: 'Choisis une carte Quiz.' });
+      }
+    }
+    const bank = QUIZ_QUESTIONS[card.theme] || [];
+    if (bank.length < 10) {
+      return sendJson(res, 503, { error: 'Les questions de ce quiz ne sont pas encore disponibles.' });
+    }
+    const shuffle = (arr) => {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+    // Sans retomber sur les mêmes questions : on tire d'abord parmi celles que
+    // ce joueur n'a pas encore vues dans ce thème ; banque épuisée, on remélange.
+    if (!db.quizSeen[player.id]) db.quizSeen[player.id] = {};
+    let seen = Array.isArray(db.quizSeen[player.id][card.theme]) ? db.quizSeen[player.id][card.theme] : [];
+    let unseenIdx = bank.map((_, i) => i).filter((i) => !seen.includes(i));
+    if (unseenIdx.length < 10) { seen = []; unseenIdx = bank.map((_, i) => i); }
+    const pickedIdx = shuffle(unseenIdx).slice(0, 10);
+    db.quizSeen[player.id][card.theme] = seen.concat(pickedIdx);
+    const picked = pickedIdx.map((idx) => {
+      const item = bank[idx];
+      const order = shuffle(item.choices.map((_, i) => i));
+      return {
+        q: item.q,
+        choices: order.map((i) => item.choices[i]),
+        correct: item.correct.map((i) => order.indexOf(i)).sort((a, b) => a - b),
+      };
+    });
+    const now = Date.now();
+    db.quizSessions = db.quizSessions.filter((q) => !q.used && q.expiresAt > now);
+    const session = {
+      id: crypto.randomUUID(),
+      playerId: player.id,
+      cardKey: card.key,
+      viaHasard,
+      questions: picked,
+      used: false,
+      expiresAt: now + 2 * 60 * 60 * 1000,
+    };
+    db.quizSessions.push(session);
+    await saveDb();
+    return sendJson(res, 201, {
+      sessionId: session.id,
+      viaHasard,
+      card: { key: card.key, number: card.number, name: card.name, theme: card.theme, image: card.image },
+      // Énoncés et choix uniquement : aucune bonne réponse dans ce payload.
+      questions: picked.map((item) => ({ q: item.q, choices: item.choices })),
+    });
+  }
+
+  if (route === '/api/quiz/submit' && method === 'POST') {
+    const player = currentPlayer(req);
+    if (!player) return sendJson(res, 401, { error: 'Connecte-toi pour jouer.' });
+    const body = await readJsonBody(req);
+    const sess = db.quizSessions.find((q) => q.id === body.sessionId);
+    if (!sess || sess.playerId !== player.id || sess.used || sess.expiresAt < Date.now()) {
+      return sendJson(res, 400, { error: 'Cette partie de quiz est terminée ou introuvable. Relance un quiz !' });
+    }
+    const answers = Array.isArray(body.answers) ? body.answers : [];
+    if (answers.length !== sess.questions.length) {
+      return sendJson(res, 400, { error: 'Réponds à toutes les questions avant de valider.' });
+    }
+    sess.used = true; // anti double validation, avant même la correction
+    let correctCount = 0;
+    const corrections = sess.questions.map((item, i) => {
+      const chosen = Number.isInteger(answers[i]) && answers[i] >= 0 && answers[i] < item.choices.length
+        ? [answers[i]] : [];
+      const ok = chosen.length === item.correct.length && chosen.every((v, k) => v === item.correct[k]);
+      if (ok) correctCount++;
+      return { q: item.q, choices: item.choices, correct: item.correct, chosen, ok };
+    });
+    const quizPoints = correctCount === 10 ? 1000 : correctCount * 10;
+    const success = correctCount >= 5;
+    const card = CARD_BY_KEY.get(sess.cardKey);
+    const play = {
+      id: crypto.randomUUID(),
+      playerId: player.id,
+      cardKey: card.key,
+      result: success ? 'quiz-reussi' : 'quiz-tentative',
+      linkedCardKey: null,
+      detail: (sess.viaHasard ? 'Thème tiré par la carte Hasard : ' : '') +
+        card.name + ' : ' + correctCount + '/10 bonnes réponses' +
+        (correctCount === 10 ? ' — sans faute, 1000 points !' : ''),
+      points: quizPoints,
+      createdAt: new Date().toISOString(),
+    };
+    db.plays.push(play);
+    await saveDb();
+    return sendJson(res, 201, {
+      correctCount,
+      quizPoints,
+      success,
+      viaHasard: sess.viaHasard,
+      corrections,
+      play: publicPlay(play),
+      player: publicPlayer(player),
+    });
   }
 
   if (route === '/api/register' && method === 'POST') {
@@ -324,7 +456,39 @@ async function handleApi(req, res, url) {
     let detail = null;
     let linkedCardKey = null;
     const result = body.result;
-    if (card.mode === 'hasard') {
+    if (card.mode === 'quiz') {
+      return sendJson(res, 400, { error: 'Lance le quiz depuis la carte pour répondre aux questions.' });
+    } else if (card.mode === 'records') {
+      if (result === 'tentee') {
+        points = 0;
+        detail = "Record d'échanges tenté, pas terminé : 0 point";
+      } else if (result === 'records-echanges') {
+        if (!Number.isInteger(body.record) || body.record < 1 || body.record > 10000) {
+          return sendJson(res, 400, { error: "Indique ton record d'échanges réussi : un nombre entier d'au moins 1 échange." });
+        }
+        points = body.record * 10;
+        detail = "Record d'échanges réussi : " + body.record + ' échange' + (body.record > 1 ? 's' : '') +
+          ' × 10 = ' + points + ' points';
+      } else {
+        return sendJson(res, 400, { error: "Résultat invalide pour la carte Records d'échanges." });
+      }
+    } else if (card.mode === 'aidant') {
+      if (result !== 'aidant-aide') {
+        return sendJson(res, 400, { error: "Résultat invalide pour la carte L'aidant et l'aidé." });
+      }
+      const linked = CARD_BY_KEY.get(body.linkedCardKey);
+      if (!linked || linked.key === card.key || !['normal', 'quiz'].includes(linked.mode)) {
+        return sendJson(res, 400, { error: 'Indique la carte réalisée ensemble.' });
+      }
+      if (body.role !== 'aidant' && body.role !== 'aide') {
+        return sendJson(res, 400, { error: 'Indique ton rôle : aidant ou aidé.' });
+      }
+      linkedCardKey = linked.key;
+      points = 1000;
+      detail = (body.role === 'aidant' ? "En tant qu'aidant" : "En tant qu'aidé") +
+        ', carte réalisée ensemble : ' + linked.name +
+        " (déjà validée par l'aidant, pas encore par l'aidé) : 1000 points";
+    } else if (card.mode === 'hasard') {
       if (result !== 'hasard-reussi' && result !== 'hasard-rate') {
         return sendJson(res, 400, { error: 'Résultat invalide pour la carte Hasard.' });
       }
@@ -354,7 +518,7 @@ async function handleApi(req, res, url) {
         return sendJson(res, 400, { error: 'Résultat invalide pour une carte Banco.' });
       }
       const linked = CARD_BY_KEY.get(body.linkedCardKey);
-      const wantedSerie = card.serie === 'banco-basique' ? 'basique' : 'speciale';
+      const wantedSerie = { 'banco-basique': 'basique', 'banco-speciale': 'speciale', 'banco-exterieur': 'exterieur' }[card.serie];
       if (!linked || linked.mode !== 'normal' || linked.categoryKey !== card.categoryKey || linked.serie !== wantedSerie) {
         return sendJson(res, 400, { error: 'Choisis une carte de la même catégorie et de la même série que ton Banco.' });
       }
@@ -370,7 +534,7 @@ async function handleApi(req, res, url) {
         baseLabel = body.linkedResult + ' : ' + base + ' points';
       }
       points = result === 'banco-reussi' ? base * 10 : -100;
-      const label = linked.category + ' ' + (linked.serie === 'basique' ? 'basique' : 'spéciale') +
+      const label = (linked.category + ' ' + ({ basique: 'basique', speciale: 'spéciale', exterieur: '' }[linked.serie] || linked.serie)).trim() +
         (linked.number != null ? ' n°' + linked.number + ' ' : ' ') + linked.name;
       detail = result === 'banco-reussi'
         ? 'Carte choisie : ' + label + ' (' + baseLabel + ' × 10)'
@@ -391,6 +555,7 @@ async function handleApi(req, res, url) {
       result,
       linkedCardKey,
       detail,
+      record: card.mode === 'records' && result === 'records-echanges' ? body.record : null,
       points,
       createdAt: new Date().toISOString(),
     };
@@ -449,6 +614,8 @@ async function handleApi(req, res, url) {
       if (db.players.length === before) return sendJson(res, 404, { error: 'Joueur introuvable.' });
       db.plays = db.plays.filter((p) => p.playerId !== playerMatch[1]);
       db.sessions = db.sessions.filter((s) => s.playerId !== playerMatch[1]);
+      db.quizSessions = db.quizSessions.filter((q) => q.playerId !== playerMatch[1]);
+      delete db.quizSeen[playerMatch[1]];
       await saveDb();
       return sendJson(res, 200, { ok: true });
     }
@@ -468,8 +635,13 @@ const MIME = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
 };
+const PRIVATE_FILES = new Set(['data.json', 'quiz-questions.json', 'server.js', 'cards.json', 'package.json', '.env', '.env.example', 'README.md']);
 function serveStatic(req, res, url) {
   let pathname = decodeURIComponent(url.pathname);
+  if (PRIVATE_FILES.has(path.basename(pathname))) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Page introuvable');
+  }
   if (pathname === '/') pathname = '/index.html';
   const candidates = [
     path.normalize(path.join(PUBLIC_DIR, pathname)),
@@ -514,7 +686,7 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Les Batostyles et les jeux d\'intérieur en écoute sur le port ${PORT}`);
+  console.log(`Les Batostyles et les jeux d\'intérieur et d\'extérieur en écoute sur le port ${PORT}`);
   console.log(`Données : ${DATA_FILE}`);
   if (!ADMIN_PASSWORD) {
     console.warn('ATTENTION : ADMIN_PASSWORD non défini, la partie administrateur est désactivée.');
